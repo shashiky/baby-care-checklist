@@ -817,6 +817,44 @@ def details(e):
     assert tall <= 90, tall  # stays compact with the count buttons showing
 
 
+def dots(e):
+    """A red dot marks tabs with something overdue, and goes away once it is dealt with."""
+    c = e.watch(e.p.chromium.launch().new_context(viewport={'width': 320, 'height': 844}))
+    q = e.open(c)
+
+    def dotted():
+        return q.locator('#tabs button:has(i)').all_inner_texts()
+    q.fill('#kn', 'New')
+    q.fill('#kd', str(dt.date.today()))
+    q.click('text=Save and start')
+    q.wait_for_selector('#k-feed0')
+    assert dotted() == []  # born today, nothing is late
+    q.click('#ac')
+    q.fill('#kn', 'Mia')
+    q.fill('#kd', DOB)
+    q.click('dialog >> text=Save')
+    until(q, "() => document.querySelectorAll('#tabs i').length === 2")
+    assert dotted() == ['Today', 'Health']
+    assert 'overdue' in q.get_attribute('#t-health', 'aria-label')
+    q.click('#dm')
+    assert dotted() == ['Today', 'Health']  # looking at another day changes nothing
+    q.click('#d0')
+    q.click('#t-health')
+    q.click('#bulk')
+    assert dotted() == ['Today']
+    q.click('#t-today')
+    late = q.locator('li:has(small:text("Was due")) .chk:not(.y)')
+    assert late.count() == int(q.get_attribute('#t-today', 'title').split()[0])
+    while late.count():
+        late.first.click()
+    assert dotted() == []
+    q.click('#undo')
+    assert dotted() == ['Today']
+    q.reload()
+    q.wait_for_selector('#tabs i')
+    assert q.evaluate('document.documentElement.scrollWidth') <= 320
+
+
 def basic(e):
     """Without IndexedDB it falls back to localStorage."""
     c = e.watch(e.p.chromium.launch().new_context())
@@ -841,7 +879,7 @@ def install(e):
     assert not bad, bad
 
 
-CHECKS = [restart, offline, foreign, migrate, tabs, firefox, merging, badfiles, folder, second, appfolder, folderless, guard, welcome, example, autosave, folding, counting, details, basic, install]
+CHECKS = [restart, offline, foreign, migrate, tabs, firefox, merging, badfiles, folder, second, appfolder, folderless, guard, welcome, example, autosave, folding, counting, details, dots, basic, install]
 
 
 def run_one(name):
