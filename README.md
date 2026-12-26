@@ -133,7 +133,7 @@ flowchart LR
 
 Only the parent's own entries are saved. Built-in content and due dates are worked out from the code each time, so a content fix reaches everyone. 
 
-Outside Claude, documents are in the IndexedDB database `bcc`. The `docs` store holds `{p: path, v: document, t: {entry: change time}, x: deletion time}`. The `meta` store holds the folder handle, file names and copy dates. localStorage keeps `bcc-kid` (the selected child) and `bcc-theme`. It may also hold `bcc-docs`, the copy from older versions. That copy is read at start to fill gaps, and is the fallback when IndexedDB is unavailable.
+Outside Claude, documents are in the IndexedDB database `bcc`. The `docs` store holds `{p: path, v: document, t: {entry: change time}, x: deletion time}`. The `meta` store holds the folder handle, file names and copy dates. localStorage keeps `bcc-kid` (the selected child), `bcc-theme` and `bcc-open` (folded sections). It may also hold `bcc-docs`, the copy from older versions. That copy is read at start to fill gaps, and is the fallback when IndexedDB is unavailable.
 
 Two copies are merged entry by entry in `mergeDocs()`: the newest change wins, and a deletion beats anything older. The files and other tabs all use it. Files are checked by `parseData()` first, so **a new saved field must be added to `FIELDS`**, or files containing it will be refused.
 
@@ -152,6 +152,7 @@ Two copies are merged entry by entry in `mergeDocs()`: the newest change wins, a
 - **Colors:** two sets of CSS variables at the top of the file, one neutral and one for Nursery, each with light and dark values. Change both sets together, and use the variables instead of fixed colors.
 - **Layout:** two columns on Today, dropping to one below 700px.
 - **Ease of use:** main controls are at least 44px, for one-handed tapping. Keep visible focus outlines, labels for screen readers, and support for reduced motion.
+- **Foldable:** sections on every tab fold, show their progress when closed, and stay as you left them in that browser. Safety advice never folds.
 - **Forgiving:** most quick actions offer Undo. Deleting a child asks first.
 - **Wording:** short, calm and plain. An overdue item says "Not recorded", because the child may already have had it.
 

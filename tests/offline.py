@@ -715,6 +715,48 @@ def autosave(e):
     e.errors.clear()
 
 
+def folding(e):
+    """Sections fold on every tab, stay as left, and keep showing their progress."""
+    c = e.watch(e.p.chromium.launch().new_context(viewport={'width': 390, 'height': 844}))
+    q = e.open(c)
+    add_kid(q)
+
+    def is_open(k):
+        return q.locator(f'details[data-k="{k}"]').evaluate('d => d.open')
+    tabs = {'today': ['today-feed', 'today-care', 'today-sleep', 'today-week', 'today-month', 'today-next'],
+            'milestones': ['miles-s', 'miles-l', 'miles-c', 'miles-m', 'miles-firsts'],
+            'health': ['seas', 'v2'], 'tasks': ['tasks-daily', 'tasks-weekly', 'tasks-monthly']}
+    was = {}
+    for t, keys in tabs.items():
+        q.click('#t-' + t)
+        for k in keys:
+            was[k] = is_open(k)
+            assert was[k] or t == 'health', k
+            q.click(f'#sm-{k}')
+            assert is_open(k) != was[k], k
+        assert q.evaluate('document.documentElement.scrollWidth') <= 390
+    q.reload()
+    q.wait_for_selector('#nav:visible')
+    for t, keys in tabs.items():
+        q.click('#t-' + t)
+        assert all(is_open(k) != was[k] for k in keys), t
+    # A search always shows what it finds, even in a closed section.
+    q.fill('#q', 'bath')
+    assert q.locator('#tl .row:visible').count() > 0
+    q.fill('#q', '')
+    # Ticking elsewhere redraws the page without opening anything. A closed section shows its progress.
+    q.click('#t-today')
+    n = q.locator('#sm-today-care .soft').inner_text()
+    q.focus('#sm-today-care')
+    q.keyboard.press('Enter')
+    assert is_open('today-care')
+    q.locator('details[data-k="today-care"] .chk').first.click()
+    q.wait_for_timeout(200)
+    q.click('#sm-today-care')
+    assert not is_open('today-care') and not is_open('today-feed')
+    assert n.startswith('0 of') and q.locator('#sm-today-care .soft').inner_text() != ''
+
+
 def basic(e):
     """Without IndexedDB it falls back to localStorage."""
     c = e.watch(e.p.chromium.launch().new_context())
@@ -739,7 +781,7 @@ def install(e):
     assert not bad, bad
 
 
-CHECKS = [restart, offline, foreign, migrate, tabs, firefox, merging, badfiles, folder, second, appfolder, folderless, guard, welcome, example, autosave, basic, install]
+CHECKS = [restart, offline, foreign, migrate, tabs, firefox, merging, badfiles, folder, second, appfolder, folderless, guard, welcome, example, autosave, folding, basic, install]
 
 
 def run_one(name):

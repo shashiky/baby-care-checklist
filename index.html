@@ -66,6 +66,7 @@ ul{list-style:none;margin:0;padding:0}
 .dom{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px}@media(max-width:699px){.dom{grid-template-columns:minmax(0,1fr)}}
 details{border-bottom:2px solid var(--line)}summary{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:center;justify-content:space-between;min-height:60px;padding:8px 0;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
 summary h3::before{content:"+";display:inline-block;width:22px;color:var(--hot)}details[open] summary h3::before{content:"–"}
+.fold{border:0;margin-top:14px}.fold summary{min-height:48px;padding:4px 0;border-bottom:2px solid var(--line);flex-wrap:nowrap}.fold summary h3{display:flex;align-items:center;gap:8px}.fold summary h3::before{width:14px;flex:none}.fold summary svg{width:24px;height:24px;flex:none}.fold summary .soft{font-size:14px;white-space:nowrap}aside .fold summary{border-color:var(--sideline)}aside .fold h3{font-size:22px}aside .fold:first-child{margin-top:0}.dom{align-items:start}
 .in{padding:0 0 18px 22px}.scr{padding:6px 0 10px;font-size:15px}
 .fil{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}.fil>*{flex:1 1 150px}.fil .b{flex:0 0 auto}
 .call{background:var(--side);padding:16px 18px;border-radius:18px;margin:18px 0}.call li{padding:3px 0}
@@ -260,7 +261,7 @@ const okDate=s=>/^\d{4}-\d\d-\d\d$/.test(s||'');
 const ls={get(k){try{return JSON.parse(localStorage.getItem('bcc-'+k))}catch{return null}},set(k,v){try{localStorage.setItem('bcc-'+k,JSON.stringify(v));return true}catch{return false}}};
 
 /* ---------- store: a map of path -> document ---------- */
-let ui={tab:'today',date:iso(now()),day:iso(now()),stage:null,kid:ls.get('kid'),freq:'all',q:'',all:false,demo:false,open:{}};
+let ui={tab:'today',date:iso(now()),day:iso(now()),stage:null,kid:ls.get('kid'),freq:'all',q:'',all:false,demo:false,open:ls.get('open')||{}};
 let docs=new Map(),real=docs,db=null,mode='wait',loaded=false,late=false,downloads=null;
 const subs=new Map(),pend={},chain={};
 const merge=(a,b)=>{const o={...a};for(const k in b)o[k]=b[k]&&typeof b[k]==='object'&&!Array.isArray(b[k])?merge(o[k]&&typeof o[k]==='object'?o[k]:{},b[k]):b[k];return o};
@@ -483,6 +484,10 @@ const chooser=()=>{const l=kids().sort((a,b)=>(b[0]===ui.kid)-(a[0]===ui.kid));
   return `<div class="wrap one"><h2>Who are you caring for now?</h2><ul class="kids">${l.map(([id,k])=>as(id,()=>{const dob=D(k.dob),a=age(),d=a<0?[]:tasks().filter(t=>!t.off&&t.freq==='daily'&&inAge(t,a)),n=d.filter(t=>cnt(t)>=t.times).length,day=col(`kids/${id}/log`).filter(([i,x])=>i.startsWith('d-')&&Object.values(x.counts||{}).some(c=>c)).map(([i])=>i.slice(2)).sort().pop();
     return `<li><button class="call go" id="go-${esc(id)}" data-a="open" data-id="${esc(id)}" aria-label="Continue with ${esc(k.name)}"><span class="kt"><b>${esc(k.name)}</b><span>${a<0?'Due '+fmt(dob,1):ageText(dob,on())+' old, born '+fmt(dob,1)}</span><span class="soft">${[d.length&&`${n} of ${d.length} daily tasks done today`,day?'Last daily entry '+(day===iso(now())?'today':fmt(D(day))):'No daily entries yet'].filter(Boolean).join('. ')}</span></span><span class="b">Continue</span></button></li>`})).join('')}</ul><div class="bar" style="justify-content:flex-start"><button class="b l" id="ac" data-a="kid" data-id="">Add a child</button><button class="b l" id="fo" data-a="folder">Look in another folder</button><button class="b t" id="yd" data-a="data">Your data</button></div></div>`};
 
+// A section that folds. Its state is remembered in this browser; closed sections still show their progress.
+const fold=(k,title,sub,body,icon='')=>`<details class="fold" data-k="${k}" ${ui.open[k]??true?'open':''}><summary id="sm-${k}"><h3>${icon}${title}</h3><span class="soft">${sub}</span></summary>${body}</details>`;
+const doneOf=(n,of)=>of?n===of?'All done':`${n} of ${of} done`:'';
+
 /* ---------- views ---------- */
 const V={
 setup(){return `<div class="wrap one">${idb?`<div class="call" style="margin:0 0 26px;max-width:640px"><h3>Already added a child?</h3><p style="margin:6px 0 10px">${home()?`No child files were found in the app’s folder${home().name?`, “${esc(home().name)}”`:''}. `:''}Choose the folder that has your “baby-care-…” files.</p><button class="b l" id="fo" data-a="folder">Choose a folder</button> <button class="b t" id="yd" data-a="data">Other options</button></div>`:''}<h2>Who is this for?</h2><p class="soft" style="margin:6px 0 20px;max-width:60ch">Enter a birth date and the daily, weekly and monthly lists, milestones and vaccine dates fill in by themselves.</p><form class="set" id="f-kid" data-id="">${kidForm({})}<div class="bar" style="justify-content:flex-start"><button class="b">Save and start</button><button type="button" class="b l" id="ex" data-a="demo">See an example first</button></div></form></div>`},
@@ -492,14 +497,15 @@ today(){
   const wk=act('weekly').sort((x,y)=>(+y.day===on().getDay()&&y.day!==''&&y.day!=null)-(+x.day===on().getDay()&&x.day!==''&&x.day!=null));
   const one=all.filter(t=>t.freq==='once'&&(()=>{const d=days(on(),D(t.date));return t.built&&t.from<0&&born?false:d<=(born?30:120)&&(d>=(t.built?-60:-365))&&(!rec('t-'+t.id)||rec('t-'+t.id).d===ui.date)})()).sort((x,y)=>x.date<y.date?-1:1);
   const up=[...visits(),...health()].filter(i=>['due','soon'].includes(state(i))).sort((x,y)=>x.from-y.from).slice(0,5),late=[...visits(),...health()].filter(i=>state(i)==='late').length;
-  const li=(h,l,e)=>`<h2 style="margin-top:30px">${h}</h2>${l.length?`<ul>${l.join('')}</ul>`:`<p class="soft" style="margin-top:6px">${e}</p>`}`;
+  const li=(k,h,l,e,sub='')=>fold('today-'+k,h,sub,l.length?`<ul>${l.join('')}</ul>`:`<p class="soft" style="margin-top:6px">${e}</p>`);
+  const part=l=>doneOf(l.filter(t=>cnt(t)>=t.times).length,l.length),mon=act('monthly');
   return `<div class="two"><section>${nudge()}<div class="bar"><h2>${is?'Today':on().toLocaleDateString('en-US',{weekday:'long'})}<span class="soft" style="font:600 16px Nunito,sans-serif"> ${fmt(on())}</span></h2><div class="day">${is?'':'<button class="b t" id="d0" data-a="day0" style="width:auto;border-radius:22px;font-size:16px">Today</button>'}<button id="dm" data-a="day" data-id="-1" aria-label="Day before">‹</button><button id="dp" data-a="day" data-id="1" aria-label="Day after">›</button></div></div>
   ${born?`<div class="prog"><i style="width:${dl.length?done/dl.length*100:0}%"></i></div><p class="soft">${dl.length?`${done} of ${dl.length} daily tasks done`:'No daily tasks at this age. Add your own below.'}</p>`:`<p style="margin-top:12px">Daily, weekly and monthly lists start on the birth date. Until then, here is what to get ready.</p>`}
-  ${Object.keys(CATS).map(c=>{const l=dl.filter(t=>t.cat===c);return l.length?`<div class="grp">${ico(c)}<h3>${CATS[c]}</h3></div><ul>${l.map(trow).join('')}</ul>`:''}).join('')}
+  ${Object.keys(CATS).map(c=>{const l=dl.filter(t=>t.cat===c);return l.length?fold('today-'+c,CATS[c],part(l),`<ul>${l.map(trow).join('')}</ul>`,ico(c)):''}).join('')}
   <p style="margin-top:20px"><button class="b" id="add" data-a="task" data-id="">Add a task</button></p></section>
-  <aside>${born?li('This week',wk.map(trow),'Nothing weekly at this age.').replace('margin-top:30px','')+li('This month',act('monthly').map(trow),'Nothing monthly at this age.'):''}
-  ${one.length?li('One-time jobs',one.map(t=>row({id:t.id,a:'once',open:'task',title:t.title,sub:(D(t.date)<on()?'Was due ':'By ')+fmt(D(t.date))+(t.note?'. '+t.note:''),n:rec('t-'+t.id)?1:0}))):''}
-  ${li('Next vaccines and checkups',up.map(hrow),'All recorded.')}${late?`<p style="margin-top:12px"><button class="b l" id="golate" data-a="tab" data-id="health">${pl(late,'earlier item')} not recorded</button></p>`:''}
+  <aside>${born?li('week','This week',wk.map(trow),'Nothing weekly at this age.',part(wk))+li('month','This month',mon.map(trow),'Nothing monthly at this age.',part(mon)):''}
+  ${one.length?li('once','One-time jobs',one.map(t=>row({id:t.id,a:'once',open:'task',title:t.title,sub:(D(t.date)<on()?'Was due ':'By ')+fmt(D(t.date))+(t.note?'. '+t.note:''),n:rec('t-'+t.id)?1:0})),'',doneOf(one.filter(t=>rec('t-'+t.id)).length,one.length)):''}
+  ${li('next','Next vaccines and checkups',up.map(hrow),'All recorded.',up.some(i=>state(i)==='due')?up.filter(i=>state(i)==='due').length+' due':'')}${late?`<p style="margin-top:12px"><button class="b l" id="golate" data-a="tab" data-id="health">${pl(late,'earlier item')} not recorded</button></p>`:''}
   ${born&&a<72?`<div class="try"><h3>Try this now</h3><p>${FOCUS[stageOf(mAge())]}</p></div>`:''}</aside></div>`},
 milestones(){
   const a=mAge(),s=ui.stage??stageOf(a),cp=CP.find(c=>c>=s),dob=D(kid().dob),m=MS[cp],all=Object.entries(m).flatMap(([d,l])=>l.map((t,i)=>`m-${cp}-${d}${i}`)),got=all.filter(rec).length,past=a>=cp;
@@ -507,15 +513,14 @@ milestones(){
   return `<div class="wrap one"><div class="bar"><h2>${s===cp?'By '+long(cp):`Working toward ${long(cp)}`}</h2><button class="b l" id="copy" data-a="copy">Copy summary for the doctor</button></div>
   <p class="soft" style="margin-top:6px;max-width:70ch">${s===cp?'':`The CDC has no separate checklist at ${long(s)}. These are the next ones to watch for. `}Most children, 75% or more, do these by ${long(cp)} (${fmt(addM(dob,cp),1)}).${+kid().early&&a<24?' Your list uses corrected age because of the early birth.':''}</p>
   <div class="prog"><i style="width:${got/all.length*100}%"></i></div><p class="soft">${got} of ${all.length} seen</p>
-  <div class="dom">${Object.entries(m).map(([d,l])=>`<div><div class="grp"><h3>${DOM[d]}</h3></div><ul>${l.map((t,i)=>{const id=`m-${cp}-${d}${i}`,r=rec(id);return row({id,a:'mile',open:'rec',title:t,sub:r?[r.d&&'Seen '+fmt(D(r.d)),r.n].filter(Boolean).join('. '):'',n:r?1:0})}).join('')}</ul></div>`).join('')}</div>
+  <div class="dom">${Object.entries(m).map(([d,l])=>fold('miles-'+d,DOM[d],`${l.filter((_,i)=>rec(`m-${cp}-${d}${i}`)).length} of ${l.length} seen`,`<ul>${l.map((t,i)=>{const id=`m-${cp}-${d}${i}`,r=rec(id);return row({id,a:'mile',open:'rec',title:t,sub:r?[r.d&&'Seen '+fmt(D(r.d)),r.n].filter(Boolean).join('. '):'',n:r?1:0})}).join('')}</ul>`)).join('')}</div>
   <div class="call"><h3>${past&&got<all.length?'Some are not ticked yet':'If something worries you'}</h3><p style="margin-top:6px">Tell the doctor if your child misses a milestone or loses a skill they had, and ask about developmental screening. You can also contact your state’s early intervention program yourself: <a href="https://www.cdc.gov/FindEI">cdc.gov/FindEI</a>. No referral is needed.</p></div>
   <div class="try"><h3>Try this at ${long(s)}</h3><p>${FOCUS[s]}</p></div>
-  <div class="bar" style="margin-top:36px"><h2>Firsts to remember</h2><button class="b" id="addf" data-a="first">Add a first</button></div>
-  <ul class="dom">${fs.map(([id,t])=>{const r=rec(id);return row({id,a:'rec',open:'rec',title:t,sub:r?[r.d&&fmt(D(r.d),1),r.n].filter(Boolean).join('. '):'',n:r?1:0})}).join('')}</ul></div>`},
+  <div style="margin-top:30px">${fold('miles-firsts','Firsts to remember',`${fs.filter(([i])=>rec(i)).length} recorded`,`<p style="margin:12px 0"><button class="b" id="addf" data-a="first">Add a first</button></p><ul class="dom">${fs.map(([id,t])=>{const r=rec(id);return row({id,a:'rec',open:'rec',title:t,sub:r?[r.d&&fmt(D(r.d),1),r.n].filter(Boolean).join('. '):'',n:r?1:0})}).join('')}</ul>`)}</div></div>`},
 health(){
   const h=health(),vs=visits(),items=[...h,...vs],late=items.filter(i=>state(i)==='late'),given=h.filter(i=>state(i)==='done').length;
   const next=vs.find(v=>['due','soon'].includes(state(v)));
-  const sec=(id,title,sub,l,note,open)=>{const left=l.filter(i=>!['done','skip'].includes(state(i))).length;return `<details data-k="${id}" ${(ui.open[id]??open)?'open':''}><summary><h3>${title}</h3><span class="soft">${sub}${left?'':' · all recorded'}</span></summary><div class="in">${note?`<p class="scr">${note}</p>`:''}<ul>${l.map(hrow).join('')}</ul></div></details>`};
+  const sec=(id,title,sub,l,note,open)=>{const left=l.filter(i=>!['done','skip'].includes(state(i))).length;return `<details data-k="${id}" ${(ui.open[id]??open)?'open':''}><summary id="sm-${id}"><h3>${title}</h3><span class="soft">${sub}${left?'':' · all recorded'}</span></summary><div class="in">${note?`<p class="scr">${note}</p>`:''}<ul>${l.map(hrow).join('')}</ul></div></details>`};
   return `<div class="wrap one"><div class="bar"><div><h2>Vaccines and checkups</h2><p class="soft" style="margin-top:6px">${pl(given,'dose')} recorded. Tap any line to add the date and notes.</p></div>${downloads||ui.demo?'<button class="b l" id="ics" data-a="ics">Add dates to my calendar</button>':''}</div>
   ${late.length?`<div class="call"><h3>${pl(late.length,'earlier item')} not recorded</h3><p style="margin:6px 0 10px">If your child already had these, record them together. If any were missed, ask the doctor about catching up.</p><button class="b" id="bulk" data-a="bulk">Mark earlier items as done</button></div>`:''}
   ${sec('seas','Flu, RSV and other seasonal','Every fall',h.filter(i=>i.at==='s'),'',h.some(i=>i.at==='s'&&state(i)==='due'))}
@@ -530,7 +535,7 @@ function taskList(){
   const s=ui.stage??stageOf(age()),q=ui.q.trim().toLowerCase(),i=STAGES.indexOf(s),end=STAGES[i+1]??72;
   const l=tasks().filter(t=>(ui.freq==='all'||t.freq===ui.freq)&&(q?(t.title+' '+t.note+' '+CATS[t.cat]).toLowerCase().includes(q):t.freq==='once'?t.from>=(s?s:-9)&&t.from<end:t.from<end&&(t.to>s||t.to>=60)));
   const F={daily:'Daily',weekly:'Weekly',monthly:'Monthly',once:'One-time'};
-  return `<h3>${q?pl(l.length,'match').replace('matchs','matches'):'At '+long(s)}</h3>`+Object.keys(F).map(f=>{const g=l.filter(t=>t.freq===f);return g.length?`<div class="grp"><h3>${F[f]}</h3></div><ul class="dom">${g.map(t=>row({id:t.id,a:'off',open:'task',title:t.title,sub:(t.off?'Turned off':t.freq==='once'?fmt(D(t.date),1):`${t.times>1?t.times+' times a '+{daily:'day',weekly:'week',monthly:'month'}[f]+', ':''}${ageRange(t)}`),n:t.off?0:1})).join('')}</ul>`:''}).join('')+(l.length?'':'<p class="soft" style="margin-top:12px">Nothing here. Add a task to fill it.</p>')}
+  return `<h3>${q?pl(l.length,'match').replace('matchs','matches'):'At '+long(s)}</h3>`+Object.keys(F).map(f=>{const g=l.filter(t=>t.freq===f);return g.length?fold((q?'find-':'tasks-')+f,F[f],q?pl(g.length,'match').replace('matchs','matches'):pl(g.length,'task'),`<ul class="dom">${g.map(t=>row({id:t.id,a:'off',open:'task',title:t.title,sub:(t.off?'Turned off':t.freq==='once'?fmt(D(t.date),1):`${t.times>1?t.times+' times a '+{daily:'day',weekly:'week',monthly:'month'}[f]+', ':''}${ageRange(t)}`),n:t.off?0:1})).join('')}</ul>`):''}).join('')+(l.length?'':'<p class="soft" style="margin-top:12px">Nothing here. Add a task to fill it.</p>')}
 const mo=m=>m<1&&m>0?Math.round(m*4.3)+' weeks':long(m);
 const ageRange=t=>t.to>=60?(t.from?'from '+mo(t.from):'birth to 5 years'):mo(t.from)+' to '+mo(t.to);
 
@@ -636,7 +641,8 @@ document.addEventListener('change',async e=>{const whole=e.target.id==='bd';if(!
   const list=[...e.target.files].filter(f=>!whole||CHILDFILE.test(f.name));if(!list.length){e.target.value='';return toast('No child files in that folder.')}
   try{const none=!kids().length;let d={};for(const f of list)d=mergeDocs(d,parseData(await f.text()));adopt(await change(d,true),true);tell('*');fileSoon();keep();if(dlg.open)dlg.close();last.main=null;none?found():draw();e.target.value='';toast('File opened')}catch(x){e.target.value='';badFile(x)}});
 document.addEventListener('change',e=>{const t=e.target;if(t.id==='theme'){document.documentElement.dataset.look=t.value;ls.set('theme',t.value)}if(t.id==='tf')fields();if(t.id==='fr'){ui.freq=t.value;draw()}if(t.id==='pick'){ui.kid=t.value;ls.set('kid',t.value);ui.stage=null;last.main=null;draw()}});
-document.addEventListener('toggle',e=>{if(e.target.dataset?.k)ui.open[e.target.dataset.k]=e.target.open},true);
+// Only a tap or key press is remembered, so sections that open by themselves still follow the child's age.
+document.addEventListener('click',e=>{const d=e.target.closest('summary')?.parentNode;if(d?.dataset.k){ui.open[d.dataset.k]=!d.open;ls.set('open',Object.fromEntries(Object.entries(ui.open).filter(([k])=>!k.startsWith('find-'))))}});
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(V[h]&&h!=='setup'&&h!==ui.tab)go(h)});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw()});
 
