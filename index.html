@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Baby care checklist</title>
+<meta name="claude:search" content="A baby and toddler care checklist app from birth to 5 years. Parents tick off daily, weekly and monthly tasks such as feeding, baths, massage and tummy time, record CDC milestones, and track US vaccines and checkups by date. Bright yellow nursery look with a stacking-ring toy and an age ruler. Also a baby tracker, milestone tracker, vaccine tracker or newborn to-do list.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#191531);--ink:light-dark(#221a4a,#f3f0ff);--soft:light-dark(#5c5580,#b9b2dc);--sun:light-dark(#ffc629,#2f2768);--side:light-dark(#ffe7df,#241d47);--line:light-dark(#ddd8ee,#40376d);--hot:light-dark(#d43a1c,#ff8f73);--hotbg:light-dark(#d43a1c,#c93c20);--card:light-dark(#fff,#2a2352);--btn:light-dark(#221a4a,#ffc629);--btnink:light-dark(#fff,#221a4a);--sideline:light-dark(#f3c6b8,#40376d)}
+/* Every theme except Nursery uses this neutral palette. Nursery is the one above. */
+:root:not([data-look=nursery]){--bg:light-dark(#fff,#1f1f1f);--ink:light-dark(#1f1f1f,#e3e3e3);--soft:light-dark(#50545a,#c4c7c5);--sun:light-dark(#d3e3fd,#303134);--side:light-dark(#f0f4f9,#282a2c);--line:light-dark(#d5d9df,#4a4d51);--hot:light-dark(#0b57d0,#a8c7fa);--hotbg:light-dark(#0b57d0,#1a66e0);--card:light-dark(#fff,#2d2f31);--btn:light-dark(#0b57d0,#a8c7fa);--btnink:light-dark(#fff,#062e6f);--sideline:light-dark(#d5d9df,#4a4d51)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-look=light]{color-scheme:light}:root[data-look=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,system-ui,sans-serif;font-weight:600;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,6vw,50px)}h2{font-size:24px}h3{font-size:18px}p{margin:0}a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.wrap{max-width:1160px;margin:auto;padding-inline:max(16px,3vw)}
+.b{min-height:44px;padding:8px 18px;border-radius:22px;border:2px solid var(--btn);background:var(--btn);color:var(--btnink);font-weight:700}
+.b.l{background:transparent;color:var(--ink);border-color:currentColor}.b.t{border-color:transparent;background:transparent;color:inherit;text-decoration:underline;padding-inline:8px}
+.soft{color:var(--soft)}[hidden]{display:none!important}
+input:not([type=radio]),select,textarea{width:100%;min-height:44px;font-size:16px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;background:var(--card)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>try{const t=JSON.parse(localStorage.getItem("bcc-theme"));if(t)document.documentElement.dataset.look=t}catch{} // before first paint, so the page does not flash</script></head><body>
+<style>
+header{background:var(--sun)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) clamp(96px,20vw,190px);gap:16px;align-items:end;padding-top:20px}
+.top svg{width:100%;display:block}.who{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;margin-left:-8px}
+.who select{width:auto;max-width:200px;background:transparent;border-color:currentColor;margin-left:8px}
+.top .say{font-size:17px;margin:8px 0 18px}
+#ruler{display:flex;overflow-x:auto;background:var(--card);border-top:3px solid var(--ink);scrollbar-width:none}
+#ruler:empty{display:none}
+#ruler button{flex:1 0 58px;border:0;background:linear-gradient(var(--ink),var(--ink)) 50% 0/2px 14px no-repeat;padding:20px 2px 10px;min-height:56px;font-weight:600;font-size:14px;white-space:nowrap}
+#ruler button.now{background:var(--hotbg);color:#fff}#ruler button.on{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav .wrap{display:flex;gap:4px}nav button{flex:0 1 auto;min-height:52px;border:0;background:none;padding:8px clamp(8px,2.5vw,20px);font-weight:700;color:var(--soft);border-bottom:4px solid transparent}
+nav button[aria-current=page]{color:var(--ink);border-color:var(--hot)}
+#sv{position:absolute;right:max(8px,3vw);top:16px;font-size:14px;font-weight:700;color:var(--soft);pointer-events:none}#sv.bad{color:var(--hot)}@media(max-width:359px){#sv{right:2px}}@media(max-width:479px){#sv:not(.bad) span{display:none}#sv.bad{top:100%;background:var(--bg);padding:2px 8px}}
+#demo{background:var(--btn);color:var(--btnink);padding-block:8px}#demo .wrap{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
+</style>
+<div id="demo" hidden><div class="wrap"><span>Example baby with made-up entries. Nothing here is saved.</span><button class="b t" id="leave" data-a="leave">Set up my baby</button></div></div>
+<header><div class="wrap top"><div><div class="who"><div id="who" style="display:contents"></div><select id="theme" aria-label="Theme"><option value="auto">Match browser</option><option value="light">Light</option><option value="dark">Dark</option><option value="nursery">Nursery</option></select></div><h1 id="title">Baby care checklist</h1><p class="say" id="say">Opening your checklist…</p></div><div id="toy"></div></div><div id="ruler" aria-label="Ages from birth to 5 years"></div></header>
+<nav id="nav" hidden><div class="wrap" id="tabs"></div><span id="sv" hidden></span></nav>
+<style>
+main{min-height:50vh}
+.two{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.two>section{padding:26px 28px 40px}.two>section:first-child{padding-left:max(16px,3vw,calc((100vw - 1160px)/2 + 34px))}.two>aside{background:var(--side);padding:26px max(16px,3vw,calc((100vw - 1160px)/2 + 34px)) 40px 28px}
+.one{padding-block:26px 48px}
+@media(max-width:699px){.two{grid-template-columns:minmax(0,1fr)}.two>section,.two>section:first-child,.two>aside{padding:22px 16px 32px}}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.day{display:flex;align-items:center;gap:4px}.day button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:none;font-size:20px;line-height:1}
+.prog{height:12px;border-radius:6px;background:var(--line);margin:14px 0 4px;overflow:hidden}.prog i{display:block;height:100%;background:var(--hotbg);border-radius:6px}
+.grp{display:flex;align-items:center;gap:8px;margin:24px 0 2px}.grp svg{width:24px;height:24px;flex:none}
+ul{list-style:none;margin:0;padding:0}
+.row{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}aside .row{border-color:var(--sideline)}
+.chk{flex:none;width:44px;height:44px;border-radius:50%;border:0;padding:4px;background:conic-gradient(var(--hotbg) var(--p,0%),var(--line) 0)}
+.chk span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--card);font-weight:700;font-size:13px}
+.chk.y{background:var(--hotbg)}.chk.y span{background:var(--hotbg);color:#fff}
+.chk svg{width:20px}.tx{flex:1;text-align:start;border:0;background:none;padding:0;min-height:44px}
+.tx b{display:block;font-weight:700}.tx small{display:block;font-size:14px;line-height:1.4;color:var(--soft)}
+.row.d .tx b{color:var(--soft)}.less{flex:none;width:44px;height:44px;border:0;background:none;font-size:22px;color:var(--soft)}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:1px 9px;border-radius:10px;background:var(--line);margin-left:6px;vertical-align:1px}.tag.h{background:var(--hotbg);color:#fff}
+.try{background:var(--sun);border-radius:18px;padding:16px 18px;margin-top:22px}.try h3{margin-bottom:4px}
+.dom{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px}@media(max-width:699px){.dom{grid-template-columns:minmax(0,1fr)}}
+details{border-bottom:2px solid var(--line)}summary{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:center;justify-content:space-between;min-height:60px;padding:8px 0;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+summary h3::before{content:"+";display:inline-block;width:22px;color:var(--hot)}details[open] summary h3::before{content:"–"}
+.in{padding:0 0 18px 22px}.scr{padding:6px 0 10px;font-size:15px}
+.fil{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}.fil>*{flex:1 1 150px}.fil .b{flex:0 0 auto}
+.call{background:var(--side);padding:16px 18px;border-radius:18px;margin:18px 0}.call li{padding:3px 0}
+.set{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;max-width:520px}
+label,legend{font-weight:700;display:block}label small{font-weight:400;color:var(--soft)}
+footer{background:var(--sun);padding-block:28px 40px;font-size:15px}footer p{max-width:75ch;margin-bottom:10px}
+dialog{border:0;border-radius:22px;padding:22px;width:min(480px,calc(100vw - 24px));max-height:92dvh;overflow:auto;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#120d2ab0}
+dialog form{display:grid;gap:14px}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}fieldset label{display:flex;gap:8px;align-items:center;min-height:44px;padding:0 14px;border:2px solid var(--line);border-radius:22px;font-weight:600}fieldset label:has(:checked){border-color:var(--hot)}
+#toast{position:fixed;inset:auto 0 18px;margin:auto;width:fit-content;max-width:calc(100vw - 24px);background:var(--btn);color:var(--btnink);border-radius:24px;padding:6px 8px 6px 20px;display:flex;gap:8px;align-items:center;z-index:9;min-height:48px}
+.kids{max-width:640px;margin:18px 0}.go{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;width:100%;margin:0 0 12px;border:2px solid transparent;text-align:start}.go:hover{border-color:var(--hot)}.kt{flex:1 1 200px}.kt>*{display:block}.kt b{font:600 22px/1.2 Fredoka,Nunito,system-ui,sans-serif;overflow-wrap:anywhere}
+</style>
+<main id="main"></main>
+<footer><div class="wrap">
+<p><b>Where the guidance comes from.</b> Vaccines follow the <a href="https://www.cdc.gov/vaccines/hcp/imz-schedules/child-adolescent-age.html">CDC schedule on its site</a> (July 2, 2025 version, checked December 25, 2026). A federal court put the CDC’s January 2026 changes on hold, so the schedule could change again. Milestones follow the <a href="https://www.cdc.gov/act-early/milestones/index.html">CDC milestone checklists</a>. Checkups and screenings follow the <a href="https://www.aap.org/periodicityschedule">American Academy of Pediatrics visit schedule</a>, and bathing and massage tips follow its <a href="https://www.healthychildren.org/">HealthyChildren.org</a> site.</p>
+<p>Household tasks and “how many times” targets are starting points you can change. This is a planner, not medical advice. Your child’s doctor sets the actual plan.</p></div></footer>
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+<input type="file" id="bd" aria-label="Folder with child files" webkitdirectory multiple hidden>
+<div id="toast" role="status" hidden></div>
+<script>
+{
+/* ---------- content ---------- */
+const STAGES=[0,1,2,3,4,5,6,7,8,9,10,11,12,15,18,24,30,36,48,60];
+const lab=m=>m<=0?'Birth':m<24?m+' mo':m===30?'2½ yr':m/12+' yr';
+const long=m=>m<=0?'birth':m===1?'1 month':m<24?m+' months':m===30?'2½ years':m/12+' years';
+const CATS={feed:'Feeding',care:'Bath and body',sleep:'Sleep',play:'Play and learning',health:'Health',safe:'Home and safety',you:'For parents'};
+const ICON={feed:'<rect x="7" y="8" width="10" height="14" rx="3" fill="#d43a1c"/><path d="M9 8V6h6v2M11 6V3h2v3" stroke="currentColor" stroke-width="2" fill="none"/>',care:'<path d="M12 2c4 6 7 9 7 13a7 7 0 0 1-14 0c0-4 3-7 7-13z" fill="#1597a8"/>',sleep:'<path d="M20 14A9 9 0 1 1 10 3a7 7 0 0 0 10 11z" fill="#6a55d8"/>',play:'<rect x="2" y="12" width="9" height="9" rx="2" fill="#d43a1c"/><rect x="13" y="12" width="9" height="9" rx="2" fill="#1597a8"/><rect x="7.5" y="2" width="9" height="9" rx="2" fill="#6a55d8"/>',health:'<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z" fill="#d43a1c"/>',safe:'<path d="M3 12 12 3l9 9v9H3z" fill="#1597a8"/><rect x="10" y="14" width="4" height="7" fill="#fff"/>',you:'<path d="M12 21S3 15 3 9a4.5 4.5 0 0 1 9-1 4.5 4.5 0 0 1 9 1c0 6-9 12-9 12z" fill="#e0567f"/>'};
+// id, frequency, times, category, from month, to month (60 = through age 5), title, note
+const TASKS=[
+['feed0','daily',8,'feed',0,3,'Feed on hunger cues','Breastfed newborns usually feed 8 to 12 times in 24 hours. Tap once for each feed.'],
+['feed3','daily',6,'feed',3,6,'Breast milk or formula','Follow hunger and fullness cues. No water, juice or solid food yet.'],
+['feed6','daily',4,'feed',6,12,'Breast milk or formula','Still the main food until the first birthday.'],
+['solid6','daily',2,'feed',6,9,'Offer solid food','Soft, smooth or mashed. Sit upright and stay with your baby. No honey before 12 months.'],
+['solid9','daily',3,'feed',9,12,'Offer meals','Move to soft finger foods. Cut round foods like grapes lengthwise into quarters.'],
+['meals','daily',3,'feed',12,60,'Family meals','Offer a mix of vegetables, fruit, grains, protein and dairy. Let your child decide how much.'],
+['snacks','daily',2,'feed',12,60,'Healthy snacks','Keep a regular time and sit down to eat.'],
+['cup','daily',1,'feed',6,18,'Practice with an open cup','A few sips at mealtimes. The CDC suggests starting around 6 months.'],
+['vitd','daily',1,'feed',0,12,'Vitamin D drops, 400 IU','For babies having any breast milk. Ask your doctor about iron at 4 months.'],
+['bottle0','daily',1,'feed',0,2,'Wash and sanitize bottles and pump parts','Wash after every use. The CDC suggests sanitizing daily under 2 months.'],
+['bottle2','daily',1,'feed',2,12,'Wash bottles and feeding items','After every use, in a clean basin and not directly in the sink.'],
+['diaper0','daily',6,'care',0,1,'Count wet diapers','From about day 5, expect 6 or more a day. Call the doctor if there are fewer.'],
+['diaper1','daily',6,'care',1,30,'Change diapers','Pat dry. Use a barrier cream if the skin looks red.'],
+['cord','daily',1,'care',0,.75,'Keep the cord stump clean and dry','Fold the diaper below it. Call the doctor for redness, pus or a bad smell.'],
+['wipe','daily',1,'care',0,12,'Wash face, neck folds and hands','A soft damp cloth is enough on days without a bath.'],
+['gums','daily',2,'care',0,6,'Wipe gums','A clean damp cloth after the first feed and before bed.'],
+['teeth','daily',2,'care',6,36,'Brush teeth','Start with the first tooth. The AAP advises a rice-grain smear of fluoride toothpaste. The CDC says to ask a doctor or dentist first if under 2.'],
+['teeth3','daily',2,'care',36,60,'Brush teeth','A pea-size amount of fluoride toothpaste. Help, and watch for spitting.'],
+['massage','daily',1,'care',0,12,'Baby massage','A few minutes of gentle, steady strokes on legs, arms and back when calm and awake. Stop if your baby stiffens, turns away or cries.'],
+['hands','daily',4,'care',12,60,'Wash hands','Before eating, after the toilet and after outdoor play. Scrub for 20 seconds.'],
+['potty','daily',3,'care',24,42,'Potty practice','Start when your child shows interest and can stay dry for a while. Keep it relaxed.'],
+['crib','daily',1,'sleep',0,12,'Safe sleep check','On the back, in their own space, on a firm flat surface with nothing else in it. Every nap and every night.'],
+['sleep0','daily',1,'sleep',0,4,'Sleep across the day','Usually 14 to 17 hours in 24 hours up to 3 months. Put down drowsy when you can.'],
+['sleep4','daily',1,'sleep',4,12,'Bedtime routine','Bath or wash, feed, book, bed. Aim for 12 to 16 hours a day with naps.'],
+['sleep12','daily',1,'sleep',12,36,'Bedtime routine','Same steps at the same time. Aim for 11 to 14 hours a day with naps.'],
+['sleep36','daily',1,'sleep',36,60,'Bedtime routine','Aim for 10 to 13 hours a day, including any nap.'],
+['skin','daily',1,'play',0,3,'Skin-to-skin time','Hold your baby on your bare chest while you are fully awake.'],
+['tummy0','daily',3,'play',0,2,'Tummy time','2 or 3 short sessions of 3 to 5 minutes, awake and watched.'],
+['tummy2','daily',3,'play',2,7,'Tummy time','Build up to 15 to 30 minutes in total each day, awake and watched.'],
+['floor','daily',1,'play',7,14,'Floor play','Space to roll, crawl, pull up and cruise along furniture.'],
+['talk','daily',1,'play',0,18,'Talk, sing and copy sounds','Say what you are doing. Pause so your baby can answer.'],
+['read','daily',1,'play',0,60,'Read together','A few minutes counts. Point to pictures and name them.'],
+['active','daily',1,'play',14,36,'Active play','Running, climbing, dancing. Go outside when you can.'],
+['active3','daily',1,'play',36,60,'Active play','Spread through the day. About 3 hours in total is a good target.'],
+['screen0','daily',1,'play',0,24,'Screen-free day','Video calls with family are fine.'],
+['screen2','daily',1,'play',24,60,'Keep screens to 1 hour','Good quality shows, watched together.'],
+['feel','daily',1,'play',24,60,'Name a feeling','“You look sad that the park is over.” It builds words and self-control.'],
+['chore','daily',1,'play',30,60,'One small chore','Toys in the bin, napkins on the table, matching socks.'],
+['self','daily',1,'play',30,60,'Practice getting dressed','Allow extra time. Start with loose clothes and big buttons.'],
+['abc','daily',1,'play',48,60,'Count, rhyme or write a name','Five minutes of play: count stairs, rhyme words, trace letters.'],
+['sponge','weekly',3,'care',0,.5,'Sponge bath','Only sponge baths until the cord stump falls off, usually at 1 to 2 weeks.'],
+['bath','weekly',3,'care',.5,12,'Bath','About 3 a week is enough. Keep one hand on your baby the whole time. Water should feel warm, not hot.'],
+['bath1','weekly',3,'care',12,60,'Bath','Add one after messy play. Stay within arm’s reach, always.'],
+['hair','weekly',2,'care',.5,60,'Wash hair','2 or 3 times a week with mild shampoo.'],
+['lotion','weekly',3,'care',1,60,'Moisturize after a bath','Only if the skin is dry. Choose a fragrance-free cream.'],
+['cradle','weekly',2,'care',.5,6,'Brush the scalp','A soft brush loosens cradle cap after shampoo.'],
+['nails','weekly',1,'care',0,60,'Trim nails','Easiest after a bath or during sleep. Toenails need it less often.'],
+['massagew','weekly',2,'care',12,36,'Bedtime massage','Slow strokes on the back and legs as part of winding down.'],
+['newfood','weekly',2,'feed',6,12,'Try a new food','One single-ingredient food at a time, 3 to 5 days apart. Ask the doctor about peanut first if there is severe eczema or egg allergy.'],
+['sheets','weekly',1,'sleep',0,60,'Wash bedding','Fitted sheet only for babies under 12 months.'],
+['toys','weekly',1,'safe',4,36,'Clean toys','Wash anything that goes in the mouth.'],
+['friends','weekly',1,'play',18,60,'Play with other children','Playdate, playground, library story time.'],
+['pretend','weekly',3,'play',18,60,'Pretend play','Toy kitchen, dolls, dress-up, blocks.'],
+['draw','weekly',2,'play',18,60,'Draw and make things','Chunky crayons, playdough, stickers. Watch closely with small parts.'],
+['mood','weekly',1,'you',0,12,'Check in with yourself','Sad, anxious or overwhelmed most days? Call or text 1-833-852-6262, the National Maternal Mental Health Hotline, any time.'],
+['rest','weekly',2,'you',0,60,'Time off for each caregiver','Swap for an hour or two of rest.'],
+['photo','monthly',1,'play',0,60,'Monthly photo','Same spot, same toy, for scale.'],
+['mile','monthly',1,'health',0,60,'Review milestones','Open the Milestones tab and tick what you have seen.'],
+['book','monthly',1,'health',0,60,'Check the next doctor visit','See the Health tab. Book early for school-start months.'],
+['grow','monthly',1,'health',0,60,'Check clothes, shoes and diaper size','Red marks mean it is time to size up.'],
+['seat','monthly',1,'safe',0,60,'Check the car seat','Harness snug, clip at armpit level, within the height and weight limits. Rear-facing as long as the seat allows.'],
+['alarm','monthly',1,'safe',0,60,'Test smoke and carbon monoxide alarms','Press the test button on each one.'],
+['meds','monthly',1,'safe',0,60,'Check medicines and first aid','Locked, high up and in date. Poison Help: 1-800-222-1222.'],
+['proof','monthly',1,'safe',4,60,'Childproofing sweep','Get down to their level. Look for cords, outlets, small objects and furniture that can tip.'],
+['water','monthly',1,'safe',6,60,'Water safety check','Empty tubs and buckets. Check pool gates and locks.'],
+['toybreak','monthly',1,'safe',4,36,'Check toys for broken or small parts','If it fits through a toilet paper roll, it is a choking risk.']
+];
+// one-time: id, due month, category, title, note
+const ONCE=[
+['o-seat',-1,'safe','Install the car seat','Rear-facing in the back seat. Many fire stations can check it for you.'],
+['o-crib',-1,'sleep','Set up a safe sleep space','Crib, bassinet or play yard with a firm flat mattress and fitted sheet.'],
+['o-doc',-1,'health','Choose a pediatrician','Ask about newborn visits and after-hours calls.'],
+['o-preg',-2,'health','Ask about vaccines in pregnancy','The CDC advises Tdap in weeks 27 to 36. RSV vaccine depends on the season.'],
+['o-ins',.25,'health','Add your baby to health insurance','Many plans allow only 30 days after birth.'],
+['o-birth',.5,'health','Order the birth certificate and Social Security card','Often started at the hospital.'],
+['o-screen',.5,'health','Get the newborn screening results','Ask for the blood spot and hearing results at the first visits.'],
+['o-heat',1,'safe','Set the water heater to 120°F','Prevents scalds.'],
+['o-swad',2,'sleep','Stop swaddling at the first signs of rolling','This can be as early as 2 months. Use a sleep sack instead.'],
+['o-matt',5,'sleep','Lower the crib mattress','Do it before your baby can sit or pull up.'],
+['o-gate',6,'safe','Add safety gates and anchor furniture','Finish before crawling starts.'],
+['o-dent',12,'health','Book the first dentist visit','By the first birthday or first tooth.'],
+['o-milk',12,'feed','Switch to whole milk','Plain whole cow’s milk or fortified unsweetened soy from 12 months.'],
+['o-wean',18,'feed','Finish moving from bottle to cup','The CDC suggests doing this between 12 and 24 months.'],
+['o-pre',34,'play','Look at preschool options','Head Start and state programs may be free.'],
+['o-kin',54,'play','Register for kindergarten','You will need the immunization record and a recent checkup.']
+];
+// CDC checklists, in our own short wording
+const MS={
+2:{s:['Calms down when spoken to or picked up','Looks at your face','Seems happy to see you','Smiles when you talk or smile'],l:['Makes sounds other than crying','Reacts to loud sounds'],c:['Watches you as you move','Looks at a toy for several seconds'],m:['Holds head up on tummy','Moves both arms and both legs','Opens hands briefly']},
+4:{s:['Smiles to get your attention','Chuckles when you try to make them laugh','Looks, moves or makes sounds to keep your attention'],l:['Makes cooing sounds','Makes sounds back when you talk','Turns head toward your voice'],c:['Opens mouth for breast or bottle when hungry','Looks at own hands with interest'],m:['Holds head steady when held','Holds a toy placed in the hand','Swings an arm at toys','Brings hands to mouth','Pushes up on elbows on tummy']},
+6:{s:['Knows familiar people','Likes looking in a mirror','Laughs'],l:['Takes turns making sounds with you','Blows raspberries','Makes squealing noises'],c:['Explores things by mouth','Reaches for a toy they want','Closes lips when done eating'],m:['Rolls from tummy to back','Pushes up with straight arms on tummy','Leans on hands when sitting']},
+9:{s:['Is shy or clingy around strangers','Shows several facial expressions','Looks when you call their name','Reacts when you leave','Smiles or laughs at peek-a-boo'],l:['Makes sounds like “mamamama” or “babababa”','Lifts arms to be picked up'],c:['Looks for things dropped out of sight','Bangs two things together'],m:['Gets into a sitting position alone','Moves things from hand to hand','Rakes food toward self with fingers','Sits without support']},
+12:{s:['Plays games with you, like pat-a-cake'],l:['Waves bye-bye','Calls a parent “mama”, “dada” or another special name','Understands “no”'],c:['Puts something into a container','Looks for things you hide'],m:['Pulls up to stand','Walks holding on to furniture','Drinks from an open cup you hold','Picks up small bits with thumb and finger']},
+15:{s:['Copies other children while playing','Shows you something they like','Claps when excited','Hugs a doll or stuffed toy','Shows you affection'],l:['Tries 1 or 2 words besides “mama” or “dada”','Looks at a familiar object when you name it','Follows directions given with a gesture and words','Points to ask for something'],c:['Tries to use things the right way, like a phone or cup','Stacks 2 small objects'],m:['Takes a few steps alone','Feeds self some food with fingers']},
+18:{s:['Moves away but checks you are close','Points to show you something interesting','Puts hands out to be washed','Looks at a few book pages with you','Helps you dress them'],l:['Tries 3 or more words besides “mama” or “dada”','Follows one-step directions without a gesture'],c:['Copies you doing chores','Plays with toys in a simple way'],m:['Walks without holding on','Scribbles','Drinks from an open cup, with some spills','Feeds self with fingers','Tries to use a spoon','Climbs on and off a chair alone']},
+24:{s:['Notices when others are hurt or upset','Checks your face in a new situation'],l:['Points to things in a book when asked','Says at least 2 words together','Points to at least 2 body parts','Uses gestures beyond waving and pointing'],c:['Holds something in one hand while using the other','Tries switches, knobs or buttons on a toy','Plays with more than one toy at a time'],m:['Kicks a ball','Runs','Walks up a few stairs','Eats with a spoon']},
+30:{s:['Plays next to, and sometimes with, other children','Says “look at me!”','Follows simple routines like clean-up time'],l:['Says about 50 words','Puts 2 or more words together with an action word','Names things in a book when asked','Says “I”, “me” or “we”'],c:['Uses things to pretend','Solves simple problems, like using a stool','Follows two-step instructions','Knows at least one color'],m:['Twists things, like doorknobs or lids','Takes off some clothes alone','Jumps with both feet','Turns book pages one at a time']},
+36:{s:['Calms within 10 minutes after you leave','Notices other children and joins in'],l:['Talks back and forth at least twice','Asks “who”, “what”, “where” or “why”','Says what is happening in a picture','Says first name when asked','Is understood by others most of the time'],c:['Draws a circle when shown how','Avoids hot things when warned'],m:['Strings items together, like large beads','Puts on some clothes alone','Uses a fork']},
+48:{s:['Pretends to be something else in play','Asks to play with other children','Comforts someone who is hurt or sad','Avoids danger, like jumping from high places','Likes to be a helper','Changes behavior to suit the place'],l:['Says sentences of 4 or more words','Says some words from a song or rhyme','Talks about something from their day','Answers simple questions, like “what is a coat for?”'],c:['Names a few colors','Tells what comes next in a story they know','Draws a person with 3 or more body parts'],m:['Catches a large ball most of the time','Serves food or pours water with help','Undoes some buttons','Holds a crayon between fingers and thumb']},
+60:{s:['Follows rules and takes turns in games','Sings, dances or acts for you','Does simple chores'],l:['Tells a story with at least 2 events','Answers simple questions about a story','Keeps a conversation going for more than 3 exchanges','Uses or recognizes simple rhymes'],c:['Counts to 10','Names some numbers from 1 to 5','Uses words about time, like “yesterday”','Pays attention for 5 to 10 minutes','Writes some letters of their name','Names some letters'],m:['Buttons some buttons','Hops on one foot']}};
+const DOM={s:'Social and emotional',l:'Language',c:'Thinking and learning',m:'Movement'};
+const CP=Object.keys(MS).map(Number);
+const FOCUS={0:'Hold your baby 8 to 12 inches from your face. That is about as far as newborns see clearly.',1:'Get down face to face during tummy time and move slowly from side to side so your baby follows you.',2:'Wait after you speak. When your baby coos, copy the sound back.',3:'Hold a rattle just within reach so your baby can swing at it.',4:'Place a toy a little out of reach on the floor and let your baby work for it.',5:'Sit your baby between your legs, propped on their hands, with toys in front.',6:'Look in a mirror together and name eyes, nose and mouth.',7:'Hide a toy under a cloth while your baby watches, then let them find it.',8:'Put favorite toys just past reach to encourage crawling.',9:'Play peek-a-boo, and wave bye-bye each time someone leaves.',10:'Set toys on a stable couch so your baby can pull up and cruise.',11:'Drop blocks in a bucket, tip them out and do it again.',12:'Follow their pointing and name what they see. Roll a ball back and forth.',15:'Ask your child to fetch simple things: “Get your shoes.”',18:'Offer two choices, like the red cup or the blue cup, to build words.',24:'Add a word to what your child says. “Truck.” “Yes, big truck!”',30:'Give two-step jobs: “Pick up the cup and put it on the table.”',36:'Play simple turn-taking games and talk through what happens next.',48:'Let your child tell you the story of the book from its pictures.',60:'Play board games and count the spaces out loud. Visit the new school together.'};
+const FIRSTS=['First smile','First bath','First laugh','First time sleeping through','First solid food','First tooth','First crawl','First word','First steps','First haircut','First trip','First day of preschool'];
+// id, name, visit month, window from, to, note
+const VAX=[
+['hepb1','Hepatitis B, dose 1',0,0,.1,'Within 24 hours of birth.'],
+['hepb2','Hepatitis B, dose 2',2,1,3,'At 1 to 2 months.'],
+['rv1','Rotavirus, dose 1',2,2,3,'Drops by mouth. Can’t be started at 15 weeks or older.'],
+['dtap1','DTaP, dose 1',2,2,3,'Diphtheria, tetanus and whooping cough.'],
+['hib1','Hib, dose 1',2,2,3,'Protects against meningitis from Hib bacteria.'],
+['pcv1','Pneumococcal (PCV), dose 1',2,2,3,'Protects against pneumonia and meningitis.'],
+['ipv1','Polio (IPV), dose 1',2,2,3,''],
+['rv2','Rotavirus, dose 2',4,4,5,'Last dose if the brand is Rotarix.'],
+['dtap2','DTaP, dose 2',4,4,5,''],['hib2','Hib, dose 2',4,4,5,''],['pcv2','Pneumococcal (PCV), dose 2',4,4,5,''],['ipv2','Polio (IPV), dose 2',4,4,5,''],
+['rv3','Rotavirus, dose 3',6,6,8,'RotaTeq brand only. Must be given by 8 months. Mark “Not needed” for Rotarix.'],
+['dtap3','DTaP, dose 3',6,6,7,''],
+['hib3','Hib, dose 3',6,6,7,'Depends on brand. Mark “Not needed” for PedvaxHIB.'],
+['pcv3','Pneumococcal (PCV), dose 3',6,6,7,''],
+['ipv3','Polio (IPV), dose 3',6,6,18,'Any time from 6 to 18 months.'],
+['hepb3','Hepatitis B, dose 3',6,6,18,'Any time from 6 to 18 months.'],
+['covid','COVID-19',6,6,24,'CDC: decide together with your doctor. AAP: recommended for all children 6 to 23 months. Number of doses depends on the brand.'],
+['mmr1','MMR, dose 1',12,12,15,'Measles, mumps and rubella. Babies 6 to 11 months need an early dose before international travel.'],
+['var1','Chickenpox (varicella), dose 1',12,12,15,''],
+['hepa1','Hepatitis A, dose 1',12,12,23,'2 doses at least 6 months apart.'],
+['hib4','Hib, final dose',12,12,15,''],
+['pcv4','Pneumococcal (PCV), dose 4',12,12,15,''],
+['dtap4','DTaP, dose 4',15,15,18,''],
+['hepa2','Hepatitis A, dose 2',18,18,24,'At least 6 months after dose 1.'],
+['dtap5','DTaP, dose 5',48,48,72,''],['ipv4','Polio (IPV), dose 4',48,48,72,''],['mmr2','MMR, dose 2',48,48,72,''],['var2','Chickenpox (varicella), dose 2',48,48,72,'']];
+// month, title, what happens
+const VISITS=[
+[0,'Birth and hospital stay','Newborn blood spot test, hearing test, oxygen level check for heart defects, jaundice check.'],
+[.13,'First visit, day 3 to 5','Weight, feeding and jaundice check.'],
+[1,'1-month checkup','Growth and head size. Screening for depression in the birth parent.'],
+[2,'2-month checkup','Growth and milestones. Screening for depression in the birth parent.'],
+[4,'4-month checkup','Growth and milestones. Ask about iron. Screening for depression in the birth parent.'],
+[6,'6-month checkup','Starting solids, first teeth and fluoride, lead risk questions. Screening for depression in the birth parent.'],
+[9,'9-month checkup','Formal developmental screening.'],
+[12,'12-month checkup','Anemia blood test. Lead blood test if at risk, on Medicaid or in a high-risk area. Fluoride varnish.'],
+[15,'15-month checkup','Growth and milestones. Sleep and behavior.'],
+[18,'18-month checkup','Developmental screening and autism screening.'],
+[24,'2-year checkup','Autism screening. Lead blood test if at risk, on Medicaid or in a high-risk area. BMI starts.'],
+[30,'2½-year checkup','Developmental screening.'],
+[36,'3-year checkup','Blood pressure starts. Vision test if your child cooperates.'],
+[48,'4-year checkup','Vision and hearing tests. Blood pressure.'],
+[60,'5-year checkup','Vision and hearing tests. School readiness and school forms.']];
+
+/* ---------- helpers ---------- */
+const $=i=>document.getElementById(i),main=$('main'),dlg=$('dlg');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const D=s=>{const a=String(s).split('-').map(Number);return new Date(a[0],a[1]-1,a[2])};
+const p2=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const addD=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const addM=(d,m)=>{const w=Math.floor(m),f=m-w,last=new Date(d.getFullYear(),d.getMonth()+w+1,0).getDate(),r=new Date(d.getFullYear(),d.getMonth()+w,Math.min(d.getDate(),last));return f?addD(r,Math.round(f*30.4)):r};
+const days=(a,b)=>Math.round((Date.UTC(b.getFullYear(),b.getMonth(),b.getDate())-Date.UTC(a.getFullYear(),a.getMonth(),a.getDate()))/864e5);
+const ageAt=(dob,on)=>{if(on<dob)return days(dob,on)/30.4;let w=(on.getFullYear()-dob.getFullYear())*12+on.getMonth()-dob.getMonth();if(addM(dob,w)>on)w--;return w+Math.min(.99,days(addM(dob,w),on)/31)};
+const fmt=(d,y)=>d.toLocaleDateString('en-US',{month:'short',day:'numeric',...(y||d.getFullYear()!==new Date().getFullYear()?{year:'numeric'}:{})});
+const now=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
+const pl=(n,w)=>n+' '+w+(n===1?'':'s');
+const ageText=(dob,on)=>{const n=days(dob,on),m=Math.floor(ageAt(dob,on));if(n<14)return pl(n,'day');if(m<3)return pl(Math.floor(n/7),'week');if(m<24)return pl(m,'month');return pl(Math.floor(m/12),'year')+(m%12?', '+pl(m%12,'month'):'')};
+const okDate=s=>/^\d{4}-\d\d-\d\d$/.test(s||'');
+const ls={get(k){try{return JSON.parse(localStorage.getItem('bcc-'+k))}catch{return null}},set(k,v){try{localStorage.setItem('bcc-'+k,JSON.stringify(v));return true}catch{return false}}};
+
+/* ---------- store: a map of path -> document ---------- */
+let ui={tab:'today',date:iso(now()),day:iso(now()),stage:null,kid:ls.get('kid'),freq:'all',q:'',all:false,demo:false,open:{}};
+let docs=new Map(),real=docs,db=null,mode='wait',loaded=false,late=false,downloads=null;
+const subs=new Map(),pend={},chain={};
+const merge=(a,b)=>{const o={...a};for(const k in b)o[k]=b[k]&&typeof b[k]==='object'&&!Array.isArray(b[k])?merge(o[k]&&typeof o[k]==='object'?o[k]:{},b[k]):b[k];return o};
+let failed=false; // the mark in the tab bar: shown only once the browser confirms the write
+const mark=s=>{const e=$('sv');failed=s==='bad';e.hidden=false;e.className=s;e.innerHTML=s==='bad'?'Not saved':s==='wait'?'… <span>Saving</span>':'✓ <span>Saved</span>';e.title=s==='ok'?'Every entry is saved':''};
+const saveLS=()=>{if(mode!=='local'||ui.demo)return;const ok=ls.set('docs',[...real]);mark(ok?'ok':'bad');if(!ok)toast('This browser is not keeping data. Entries will be lost when you close the page.')};
+function send(path,op,body){ // one write at a time per document
+  if(ui.demo)return;if(mode!=='db'){idb?sendLocal(path,op,body):saveLS();return}
+  pend[path]=(pend[path]||0)+1;
+  chain[path]=(chain[path]||Promise.resolve()).then(async()=>{const ref=db.doc(path);
+    const go=async()=>{if(op==='del')return ref.delete();if(op==='set')return ref.set(body);const s=await ref.get();return s.exists?ref.update(body):ref.set(body)};
+    try{try{await go()}catch(e){if(e.code!=='unavailable')throw e;await new Promise(r=>setTimeout(r,600+Math.random()*900));await go()}}
+    catch(e){toast(e.code==='quota_exceeded'?'Storage is full, so that was not saved.':e.code==='invalid_argument'?'Not saved. You may have view-only access.':'Not saved. Check your connection and try again.');
+      try{const s=await ref.get();s.exists?real.set(path,s.data()):real.delete(path)}catch{}draw()}
+    finally{pend[path]--}});
+}
+const put=(path,o)=>{docs.set(path,o);send(path,'set',o);draw()};
+const patch=(path,o)=>{docs.set(path,merge(docs.get(path)||{},o));send(path,'patch',o);draw()};
+const del=path=>{docs.delete(path);send(path,'del');draw()};
+const col=c=>{const n=c.split('/').length+1,out=[];for(const[k,v]of docs)if(k.startsWith(c+'/')&&k.split('/').length===n)out.push([k.split('/').pop(),v]);return out};
+function sync(){ // keep exactly the listeners this view needs
+  if(mode!=='db')return;const want=['kids'],k=ui.demo?null:kidId();
+  if(k)want.push(`kids/${k}/tasks`,`kids/${k}/book/records`,...['daily','weekly','monthly'].map(f=>logPath(f)));
+  for(const[p,u]of subs)if(!want.includes(p)){u();subs.delete(p)}
+  for(const p of want)if(!subs.has(p)){const isCol=p.split('/').length%2;
+    subs.set(p,(isCol?db.collection(p):db.doc(p)).onSnapshot(s=>{
+      if(isCol){const seen=new Set(s.docs.map(d=>p+'/'+d.id));const n=p.split('/').length+1;for(const k of[...real.keys()])if(k.startsWith(p+'/')&&k.split('/').length===n&&!seen.has(k)&&!pend[k])real.delete(k);for(const d of s.docs)if(!pend[p+'/'+d.id])real.set(p+'/'+d.id,d.data())}
+      else if(!pend[p])s.exists?real.set(p,s.data()):real.delete(p);
+      if(p==='kids'&&(!s.metadata.fromCache||s.docs.length))loaded=true;draw()},
+      e=>{late=true;toast(e.code==='revoked'?'Lost the connection. Reload the page to keep saving.':'Could not load part of your checklist. Reload to try again.');draw()}))}
+}
+
+/* ---------- local storage: IndexedDB, plus an optional data file on disk ----------
+   A record is {p:path, v:document, t:{entry:change time}, x:deletion time}. An "entry" is r/{id}, counts/{id}
+   or a top-level field, so two copies can be merged entry by entry with the newest change winning. */
+let idb=null,clock=0,bc=null,fq=Promise.resolve(),ft;
+const lpend={},file={h:null,state:'none',copies:{},names:{},since:0,later:0,old:'',bad:'',srv:false};
+const leaves=v=>{const o={};for(const k in v){if(v[k]===undefined)continue;if((k==='r'||k==='counts')&&v[k]&&typeof v[k]==='object')for(const i in v[k])o[k+'/'+i]=v[k][i];else o[k]=v[k]}return o};
+const unleaf=l=>{const v={};for(const k in l){const[a,b]=k.split('/');if(b===undefined)v[a]=l[k];else(v[a]??={})[b]=l[k]}return v};
+const stamp=()=>clock=Math.max(Date.now(),clock+1); // always later than any change seen so far
+const recOf=(p,v,ts,x=0)=>({p,v,t:Object.fromEntries(Object.keys(leaves(v)).map(k=>[k,ts])),x});
+const alive=r=>!!r&&Object.keys(r.t).length>0;
+function mergeRec(a,b){if(!a||!b)return a||b;const x=Math.max(a.x||0,b.x||0),A=leaves(a.v),B=leaves(b.v),l={},t={};
+  for(const k of new Set([...Object.keys(a.t),...Object.keys(b.t)])){const m=a.t[k]??-1,n=b.t[k]??-1,useB=n>m||(n===m&&JSON.stringify(B[k])>JSON.stringify(A[k])),ts=useB?n:m;if(ts>x){l[k]=useB?B[k]:A[k];t[k]=ts}}
+  return{p:a.p,v:unleaf(l),t,x}}
+function mergeDocs(a,b){const o={};for(const p of new Set([...Object.keys(a),...Object.keys(b)]))o[p]=mergeRec(a[p],b[p]);
+  for(const p in o){const k=o[p.split('/').slice(0,2).join('/')];if(p.split('/').length>2&&k?.x&&!alive(k))delete o[p]} // a deleted child takes everything with it
+  return o}
+const canon=m=>JSON.stringify(Object.keys(m).sort().map(p=>{const r=m[p],l=leaves(r.v);return[p,r.x||0,Object.keys(r.t).sort().map(k=>[k,r.t[k],l[k]])]}));
+const fileText=m=>JSON.stringify({app:'baby-care-checklist',version:1,saved:new Date().toISOString(),docs:Object.fromEntries(Object.keys(m).sort().map(p=>[p,{v:m[p].v,t:m[p].t,x:m[p].x||0}]))},null,1);
+
+// Anything read from a file is checked in full before a single entry is used.
+const ID='[A-Za-z][\\w-]{0,60}',PATHS=[['kid',`kids/${ID}`],['task',`kids/${ID}/tasks/${ID}`],['log',`kids/${ID}/log/(?:[dw]-\\d{4}-\\d\\d-\\d\\d|m-\\d{4}-\\d\\d)`],['book',`kids/${ID}/book/records`]].map(([k,r])=>[k,new RegExp(`^${r}$`)]);
+const isS=v=>typeof v==='string'&&v.length<5000,isN=v=>typeof v==='number'&&isFinite(v),isObj=v=>!!v&&typeof v==='object'&&!Array.isArray(v),isT=v=>Number.isSafeInteger(v)&&v>=0&&v<864e13,isD=v=>v===''||okDate(v);
+const FIELDS={kid:{name:isS,dob:okDate,early:isN,feed:isS},task:{title:isS,freq:v=>['daily','weekly','monthly','once'].includes(v),times:isN,cat:isS,from:isN,to:isN,note:isS,day:v=>v===null||isN(v)||isS(v),date:isD,off:v=>typeof v==='boolean'}};
+function okDoc(p,v){const kind=PATHS.find(([,r])=>r.test(p))?.[0];if(!kind||!isObj(v))return false;
+  if(FIELDS[kind])return Object.keys(v).every(k=>Object.hasOwn(FIELDS[kind],k)&&FIELDS[kind][k](v[k]));
+  const key=kind==='log'?'counts':'r',ok=kind==='log'?n=>isN(n)&&n>=0:r=>isObj(r)&&Object.entries(r).every(([k,s])=>['s','d','n','t'].includes(k)&&isS(s)&&(k!=='d'||isD(s)));
+  return Object.keys(v).every(k=>k===key)&&(v[key]===undefined||isObj(v[key])&&Object.entries(v[key]).every(([i,x])=>new RegExp(`^${ID}$`).test(i)&&ok(x)))}
+function parseData(text){const bad=m=>{throw Object.assign(new Error(m),{bad:true})};let j;try{j=JSON.parse(text)}catch{bad('not JSON')}
+  if(!isObj(j)||j.app!=='baby-care-checklist'||!isObj(j.docs))bad('not our file');if(j.version!==1)bad('made by a different version');const out={};
+  for(const[p,r]of Object.entries(j.docs)){if(!isObj(r)||!isObj(r.t)||!isT(r.x??0)||!okDoc(p,r.v))bad('bad entry');
+    const l=Object.keys(leaves(r.v)),t=Object.keys(r.t);if(l.length!==t.length||!l.every(k=>Object.hasOwn(r.t,k)&&isT(r.t[k])))bad('bad times');out[p]={p,v:r.v,t:r.t,x:r.x??0}}
+  return out}
+
+const req=r=>new Promise((ok,no)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const byPath=l=>Object.fromEntries(l.map(r=>[r.p,r]));
+const readAll=async()=>byPath(await req(idb.transaction('docs').objectStore('docs').getAll()));
+const getMeta=k=>req(idb.transaction('meta').objectStore('meta').get(k)),setMeta=(k,v)=>req(idb.transaction('meta','readwrite').objectStore('meta').put(v,k));
+// Merge changes into what is stored, in one transaction. all=true also applies deletions across documents.
+const change=(inc,all)=>new Promise((ok,no)=>{const tx=idb.transaction('docs','readwrite',{durability:'strict'}),s=tx.objectStore('docs'),out={};let res=out;
+  tx.oncomplete=()=>ok(res);tx.onerror=tx.onabort=()=>no(tx.error);
+  if(all)s.getAll().onsuccess=e=>{const have=byPath(e.target.result);res=mergeDocs(have,inc);for(const p in res)if(!have[p]||canon({[p]:have[p]})!==canon({[p]:res[p]}))s.put(res[p]);for(const p in have)if(!res[p])s.delete(p)};
+  else for(const p in inc)s.get(p).onsuccess=e=>s.put(out[p]=mergeRec(e.target.result,inc[p]))});
+const seen=r=>{clock=Math.max(clock,r.x||0,...Object.values(r.t))};
+const adopt=(m,all)=>{for(const p in m){seen(m[p]);if(!lpend[p])alive(m[p])?real.set(p,m[p].v):real.delete(p)}if(all)for(const p of[...real.keys()])if(!m[p]&&!lpend[p])real.delete(p)};
+const tell=p=>bc?.postMessage(p);
+function sendLocal(path,op,body){
+  let r;if(op==='del')r={p:path,v:{},t:{},x:stamp()};
+  else if(op==='set'){const x=stamp();r=recOf(path,body,stamp(),x)}
+  else{const now=leaves(real.get(path)||{}),l={};for(const k in leaves(body))l[k]=now[k];r=recOf(path,unleaf(l),stamp())}
+  lpend[path]=(lpend[path]||0)+1;if(!failed)mark('wait');
+  change({[path]:r}).then(m=>{lpend[path]--;if(!Object.values(lpend).some(n=>n))mark('ok');adopt(m);tell(path);fileSoon();if(path.split('/').length===2&&op!=='del')keep()},
+    ()=>{lpend[path]--;mark('bad');toast('Not saved. This browser could not store the entry. Save a backup from “Your data”.')})}
+async function keep(){try{if(!file.since)setMeta('since',file.since=Date.now());if(!await getMeta('asked')){await setMeta('asked',1);await navigator.storage?.persist?.()}}catch{}}
+function dropOld(id){const l=ls.get('docs');if(l)ls.set('docs',l.filter(([p])=>p!=='kids/'+id&&!p.startsWith(`kids/${id}/`)))} // the pre-IndexedDB copy
+
+// A folder the parent picks, with one file per child: read, merge, then write only what is new.
+// Never overwrites a file it cannot read. Files are matched by the child's id at the end of the name.
+const canFile=()=>!!(idb&&window.showDirectoryPicker);
+const kidOf=p=>p.split('/')[1],ofKid=(m,id)=>Object.fromEntries(Object.entries(m).filter(([p])=>kidOf(p)===id));
+const fileName=(id,r)=>`baby-care-${alive(r)?String(r.v.name||'').normalize('NFC').replace(/[^\p{L}\p{N}]+/gu,'-').slice(0,30).replace(/^-|-$/g,'')||'child':'deleted'}-${id}.json`;
+const sameName=(a,b)=>a.normalize('NFC').toLowerCase()===b.normalize('NFC').toLowerCase(); // Windows ignores case, so "mia" and "Mia" are one file
+const copied=ids=>{for(const i of ids)file.copies[i]=Date.now();return setMeta('copies',file.copies).catch(()=>{})};
+const lastCopy=()=>Math.min(...kids().map(([i])=>file.copies[i]||0));
+// The app's own folder, read and written through serve.py. It answers the same calls as a picked folder.
+const pageKey=new URLSearchParams(location.search).get('key')||''; // only in phone test mode, see serve.py
+const root={name:'',tags:{},none:false,queryPermission:async()=>'granted',
+  async call(method,name,body){let r;try{r=await fetch('api/files'+(name?'/'+encodeURIComponent(name):''),{method,body,cache:'no-store',signal:AbortSignal.timeout(5000),headers:{'X-Baby-Care':'1',...(pageKey?{'X-Key':pageKey}:{}),...(name?{'If-Match':this.tags[name]||'none'}:{})}})}catch{throw Object.assign(new Error('off'),{name:'Off'})}
+    if(r.status===409)throw Object.assign(new Error('changed'),{name:'Conflict'});if(!r.ok)throw Object.assign(new Error('refused'),{name:r.status===404?'NoApi':'Refused'});return r},
+  async*values(){const j=await(await this.call('GET')).json();this.name=j.folder;this.tags={};for(const f of j.files){this.tags[f.name]=f.tag;yield{kind:'file',name:f.name,getFile:async()=>({text:async()=>f.text})}}},
+  async getFileHandle(name){let t='';return{createWritable:async()=>({write:async x=>{t=x},close:()=>this.call('PUT',name,t)})}},
+  removeEntry(name){return this.call('DELETE',name)}};
+const home=()=>file.h||(file.srv?root:null); // where files are written: a picked folder, otherwise the app's own
+const fileSoon=()=>{if(home()){clearTimeout(ft);ft=setTimeout(fileSync,300)}};
+const fileSync=()=>{clearTimeout(ft);return fq=fq.then(()=>navigator.locks?navigator.locks.request('bcc-file',()=>fileRun()):fileRun()).catch(()=>{})};
+// Another browser may be replacing the file at this moment, so try a few times. null = it was removed meanwhile.
+async function readFile(f){for(let i=0;;i++)try{return await(await f.getFile()).text()}catch(e){if(i>4){if(e.name==='NotFoundError')return null;throw e}await new Promise(r=>setTimeout(r,120))}}
+const CHILDFILE=/^baby-care-.+\.json$/i;
+async function readDir(h){const got=[];for await(const f of h.values()){if(f.kind!=='file'||!CHILDFILE.test(f.name))continue;
+  const text=await readFile(f);if(text===null)continue;let d=null;try{d=text.trim()?parseData(text):{}}catch{file.bad=f.name}got.push({name:f.name,d})}return got}
+async function readRoot(){if(root.none||window.claude||!/^https?:$/.test(location.protocol))return null;
+  try{const got=await readDir(root);if(!file.srv){file.srv=true;setMeta('srv',true).catch(()=>{})}return got}catch(e){if(e.name!=='Off')root.none=true;return null}} // a plain web server: ask again on focus
+// The picked folder is the app's own one: use it directly, so the browser stops asking for permission.
+const isRoot=(h,a,b)=>{const sig=l=>JSON.stringify(l.map(g=>[g.name,g.d&&canon(g.d)]).sort());return h.name===root.name&&a.length>0&&sig(a)===sig(b)};
+async function fileRun(tries=0){const picked=file.h,was=file.state,none=!kids().length;let st='ok';file.bad='';
+  try{const ask=picked&&await picked.queryPermission({mode:'readwrite'})!=='granted',own0=await readRoot();
+    if(!picked&&!own0)st=file.srv?'off':'none';
+    else{const h=picked||root,got=ask?[]:picked?await readDir(picked):own0;
+      if(picked&&!ask&&own0&&picked===file.h&&isRoot(picked,got,own0)){file.h=null;await setMeta('dir',null);tell('file');return fileRun()}
+      const m=await change([...(own0||[]),...got].reduce((a,g)=>g.d?mergeDocs(a,g.d):a,{}),true),done=[];adopt(m,true);
+      if(file.bad)st='bad';if(ask)st='ask';
+      else for(const id of new Set(Object.keys(m).map(kidOf))){const r=m['kids/'+id];if(!r)continue;
+        const own=got.filter(g=>g.name.toLowerCase().endsWith(`-${id}.json`.toLowerCase())),name=fileName(id,r),at=own.find(g=>sameName(g.name,name)),want=ofKid(m,id);
+        if(at?!at.d:!alive(r)&&!own.length)continue;
+        if(!at||canon(at.d)!==canon(want)){const w=await(await h.getFileHandle(at?.name||name,{create:true})).createWritable();await w.write(fileText(want));await w.close()}
+        // After a rename or a deletion, remove the file this one replaces. Everything in it was merged above.
+        for(const g of own)if(g!==at&&g.d&&(!alive(r)||g.name===file.names[id])&&Object.keys(g.d).every(p=>kidOf(p)===id))await h.removeEntry(g.name);
+        file.names[id]=at?.name||name;done.push(id)}
+      setMeta('names',file.names).catch(()=>{});if(done.length)copied(done);tell('*')}}
+  catch(e){if(e.name==='Conflict'&&tries<6){await new Promise(r=>setTimeout(r,40+Math.random()*120));return fileRun(tries+1)} // another browser saved first: merge again
+    st=e.name==='Off'?'off':e.name==='NotFoundError'?'gone':'err'}
+  if(picked!==file.h)return;file.state=st;if(mode!=='local')return;
+  if(none&&kids().length&&!ui.demo&&!picked){last.main=null;ui.choose=true}
+  draw();if(st!==was&&dlg.open&&cur?.kind==='data')openDlg('data')}
+const askFolder=async h=>await h.queryPermission({mode:'readwrite'})==='granted'||await h.requestPermission({mode:'readwrite'})==='granted';
+async function useFolder(h){if(!await askFolder(h))return toast('The browser was not allowed to save in that folder.');
+  const none=!kids().length;await fq;await setMeta('dir',h);await setMeta('file',null);file.h=h;file.old='';file.state='wait';tell('file');await fileSync();if(none)found()}
+const found=()=>{last.main=null;ui.choose=kids().length>1;draw()}; // entries just arrived in an empty browser
+const FILEMSG={ask:'needs your OK to reconnect',bad:'has a file that could not be read, so that file was left alone',gone:'was moved or deleted',err:'could not be updated'};
+const fileBad=()=>!!(home()&&FILEMSG[file.state]);
+const saved=()=>!idb?'Saved in this browser only':fileBad()?`Saved in this browser. Your folder ${FILEMSG[file.state]}`:home()&&file.state==='off'?'Saved in this browser. Files will update when you next run start.cmd':home()?`Saved on this computer and in the “${home().name}” folder`:'Saved on this computer';
+const saveBlob=({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data]));a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)};
+const ago=t=>t?fmt(new Date(t))+', '+new Date(t).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}):'never';
+
+async function openLocal(){
+  try{const r=indexedDB.open('bcc',1);r.onupgradeneeded=()=>{r.result.createObjectStore('docs',{keyPath:'p'});r.result.createObjectStore('meta')};idb=await req(r);
+    // Entries from before IndexedDB get the oldest possible time, so they fill gaps and never replace anything newer.
+    const old={};let skipped=0;for(const[p,v]of ls.get('docs')||[])okDoc(p,v)?old[p]=recOf(p,v,1):skipped++;
+    adopt(await change(old,true),true);if(skipped)toast(pl(skipped,'old entry').replace('entrys','entries')+' could not be read');
+    file.srv=!!await getMeta('srv');for(const k of['since','later'])file[k]=await getMeta(k)||0;for(const k of['copies','names'])file[k]=await getMeta(k)||{};file.h=await getMeta('dir')||null;file.old=(await getMeta('file'))?.name||'';file.state=home()?'wait':'none'}
+  catch{idb=null;for(const[k,v]of ls.get('docs')||[])real.set(k,v);return}
+  if(window.BroadcastChannel){bc=new BroadcastChannel('bcc');bc.onmessage=async({data:p})=>{try{if(p==='file'){file.h=await getMeta('dir')||null;file.state=home()?'wait':'none';await fileSync()}else adopt(await readAll(),true);draw()}catch{}}}
+  addEventListener('focus',()=>{root.none=false;fileSync()});
+  document.addEventListener('visibilitychange',()=>{if(home())fileSync()});
+  await Promise.race([fileSync(),new Promise(r=>setTimeout(r,2000))]); // so children found in the files are listed from the start
+  // Opening the site shows the list of children. Reloading the page carries on where it was.
+  let again=false;try{again=performance.getEntriesByType('navigation')[0]?.type==='reload'&&!!sessionStorage.getItem('bcc-on');sessionStorage.setItem('bcc-on','1')}catch{}
+  ui.choose=!again&&kids().length>0;
+  if(kids().length)keep()}
+function installable(){ // offline copy and "install app"; not inside Claude or from a file:// page
+  if(window.claude||!window.isSecureContext||!/^https?:$/.test(location.protocol))return;
+  const i=document.createElement('link');i.rel='apple-touch-icon';i.href='icon-192.png';document.head.append(i);
+  const l=document.createElement('link');l.rel='manifest';l.href='manifest.webmanifest';document.head.append(l);
+  navigator.serviceWorker?.register('sw.js').catch(()=>{})}
+
+/* ---------- selectors ---------- */
+const kids=()=>col('kids').filter(k=>okDate(k[1].dob)).sort((a,b)=>a[1].dob<b[1].dob?-1:1);
+const kidId=()=>{const l=kids();return l.some(k=>k[0]===ui.kid)?ui.kid:l[0]?.[0]};
+const kid=()=>docs.get('kids/'+kidId());
+const on=()=>D(ui.date);
+const keyOf=f=>{const d=on();return f==='daily'?'d-'+iso(d):f==='weekly'?'w-'+iso(addD(d,-d.getDay())):'m-'+iso(d).slice(0,7)};
+const logPath=f=>`kids/${kidId()}/log/${keyOf(f)}`;
+const cnt=t=>+(docs.get(logPath(t.freq))?.counts?.[t.id])||0;
+const rec=id=>{const r=docs.get(`kids/${kidId()}/book/records`)?.r?.[id];return r&&r.s?r:null};
+const setRec=(id,v)=>patch(`kids/${kidId()}/book/records`,{r:{[id]:{s:'',d:'',n:'',...v}}});
+const age=()=>ageAt(D(kid().dob),on());
+const mAge=()=>{const a=age(),e=+kid().early||0;return e&&a<24?Math.max(0,a-e/4.345):a};
+const stageOf=a=>STAGES.filter(s=>s<=Math.max(0,a)).pop()??0;
+const inAge=(t,a)=>a>=t.from&&(a<t.to||(t.to>=60&&a<72));
+function tasks(){
+  const dob=D(kid().dob),over=Object.fromEntries(col(`kids/${kidId()}/tasks`)),out=[];
+  for(const[id,freq,times,cat,from,to,title,note]of TASKS){if(id==='vitd'&&kid().feed==='formula')continue;out.push({id,freq,times,cat,from,to,title,note,...over[id],built:1})}
+  for(const[id,at,cat,title,note]of ONCE)out.push({id,freq:'once',times:1,cat,title,note,date:iso(addM(dob,at)),...over[id],built:1});
+  for(const id in over)if(id.startsWith('c-'))out.push({times:1,cat:'care',from:0,to:60,...over[id],id});
+  for(const t of out){t.times=Math.max(1,Math.min(30,+t.times||1));if(t.freq==='once'){if(!okDate(t.date))t.date=iso(dob);t.from=t.to=ageAt(dob,D(t.date))}if(!CATS[t.cat])t.cat='care'}
+  return out}
+function health(){ // vaccines with dates, including seasonal ones
+  const dob=D(kid().dob),v=VAX.map(([id,name,at,a,b,note])=>({id:'v-'+id,name,at,note,from:addM(dob,a),to:addM(dob,b)}));
+  const m=dob.getMonth(),inS=m>=9||m<=2;
+  v.push({id:'v-rsv',name:'RSV antibody (nirsevimab)',at:'s',from:inS?dob:new Date(dob.getFullYear(),9,1),to:new Date(Math.min(addM(dob,8),new Date(dob.getFullYear()+(m<=2?0:1),2,31))),note:'One dose for the first RSV season, ideally in the first week of life or, for April to September births, in October. Mark “Not needed” if the mother had the RSV vaccine at least 14 days before birth.'});
+  const six=addM(dob,6),five=addM(dob,60);let first=true;
+  for(let y=dob.getFullYear();y<=five.getFullYear();y++){const s=new Date(y,8,1);if(new Date(y+1,2,31)<six||s>=five)continue;
+    const f=s<six?six:s,t=f>new Date(y,9,31)?addM(f,1):new Date(y,9,31),n=`Flu, ${y}–${String(y+1).slice(2)} season`;
+    if(first){v.push({id:'v-flu'+y,name:n+', dose 1',at:'s',from:f,to:t,note:'2 doses are needed in the first flu season.'},{id:'v-flu'+y+'b',name:n+', dose 2',at:'s',from:addD(f,28),to:addD(t,28),note:'At least 4 weeks after dose 1.'});first=false}
+    else v.push({id:'v-flu'+y,name:n,at:'s',from:f,to:t,note:'One dose, ideally by the end of October.'})}
+  return v}
+const visits=()=>{const dob=D(kid().dob);return VISITS.map(([at,name,note])=>({id:'c-'+at,at,name,note,from:addM(dob,at),to:addD(addM(dob,at),at<1?3:at<24?30:60)}))};
+const state=i=>{const r=rec(i.id),t=now();return r?r.s:t<i.from?'soon':t<=i.to?'due':'late'};
+
+/* ---------- pieces ---------- */
+const tick='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l4 4 8-10"/></svg>';
+const ico=c=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[c]}</svg>`;
+function row({id,a,title,sub,n=0,of=1,tag='',less,open}){const y=n>=of;
+  return `<li class="row ${y?'d':''}"><button class="chk ${y?'y':''}" id="k-${esc(id)}" data-a="${a}" data-id="${esc(id)}" style="--p:${Math.min(100,n/of*100)}%" aria-label="${esc(title)}${of>1?`, ${n} of ${of} done, add one`:''}" ${of>1?'':`aria-pressed="${y}"`}><span>${y&&of<2?tick:of>1?n+'/'+of:''}</span></button><button class="tx" id="x-${esc(id)}" data-a="${open}" data-id="${esc(id)}"><b>${esc(title)}${tag}</b>${sub?`<small>${esc(sub)}</small>`:''}</button>${less&&n?`<button class="less" id="l-${esc(id)}" data-a="less" data-id="${esc(id)}" aria-label="Take one off ${esc(title)}">−</button>`:''}</li>`}
+const trow=t=>row({id:t.id,a:'bump',title:t.title,sub:t.note,n:cnt(t),of:t.times,less:t.times>1,open:'task',tag:t.freq==='weekly'&&t.day!=null&&t.day!==''?`<span class="tag ${+t.day===on().getDay()?'h':''}">${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][t.day]}</span>`:''});
+const when=i=>{const s=state(i),r=rec(i.id);return s==='done'?(r.d?'Done '+fmt(D(r.d)):'Done'):s==='skip'?'Not needed':s==='due'?'Due now, by '+fmt(i.to):s==='late'?'Not recorded, was due '+fmt(i.from):'From '+fmt(i.from)};
+const hrow=i=>{const s=state(i);return row({id:i.id,a:'rec',open:'rec',title:i.name,sub:when(i)+(i.note?'. '+i.note:''),n:s==='done'||s==='skip'?1:0,tag:s==='due'?'<span class="tag h">Due</span>':''})};
+function toy(a){const y=a<0?0:Math.min(5,Math.floor(a/12)+1),c=['#d43a1c','#1597a8','#6a55d8','#e0567f','#f08a24'];
+  return `<svg viewBox="0 0 200 190" role="img" aria-label="Stacking ring toy, one ring for each year. ${y} of 5 on."><ellipse cx="100" cy="182" rx="92" ry="8" fill="#000" opacity=".14"/><rect x="93" y="22" width="14" height="150" rx="7" fill="#fff"/><path d="M12 178q4-16 24-16h128q20 0 24 16z" fill="#221a4a"/><path d="M12 178q4-16 24-16h20q-16 2-20 16z" fill="#fff" opacity=".18"/>${c.map((f,i)=>{const w=158-i*20,t=138-i*25;return i<y?`<rect x="${100-w/2}" y="${t}" width="${w}" height="25" rx="12.5" fill="${f}"/><rect x="${100-w/2+12}" y="${t+5}" width="${w*.36}" height="5" rx="2.5" fill="#fff" opacity=".55"/><path d="M${100-w/2+12} ${t+25}h${w-24}q9 0 12-9-6 4-14 4h${-(w-28)}q-6 0-8-1 2 6 10 6z" fill="#000" opacity=".16"/>`:`<rect x="${100-w/2+2}" y="${t+2}" width="${w-4}" height="21" rx="10.5" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 6" opacity=".5"/>`}).join('')}<circle cx="100" cy="18" r="16" fill="#fff"/><circle cx="94" cy="13" r="5" fill="#ffc629"/></svg>`}
+
+const nudge=()=>{if(!idb||ui.demo)return'';const box=(h,p,b)=>`<div class="call" style="margin-top:0"><h3>${h}</h3><p style="margin:6px 0 10px">${p}</p>${b}</div>`,open='<button class="b" id="rc" data-a="data">Open “Your data”</button>';
+  if(fileBad())return box(`Your “${esc(home().name)}” folder ${FILEMSG[file.state]}`,'New entries are still saved in this browser.',file.state==='ask'?'<button class="b" id="rc" data-a="reconnect">Reconnect folder</button>':open);
+  if(home())return'';
+  if(canFile())return Date.now()-file.later<6048e5?'':box('Keep a file for each child',`${file.old?`“${esc(file.old)}” is no longer updated. The app now keeps one file per child instead. `:''}Choose a folder once. The app creates a file for each child there and keeps it up to date.`,'<button class="b" id="rc" data-a="folder">Choose a folder</button> <button class="b t" id="nt" data-a="later">Not now</button>');
+  return file.since&&Date.now()-Math.max(lastCopy(),file.since)>6048e5?box('Keep a copy of your entries','There is no recent copy outside this browser. Clearing its data would delete your entries.',open):''};
+// Look at another child without switching to them
+const as=(id,f)=>{const k=ui.kid;ui.kid=id;try{return f()}finally{ui.kid=k}};
+const chooser=()=>{const l=kids().sort((a,b)=>(b[0]===ui.kid)-(a[0]===ui.kid));
+  return `<div class="wrap one"><h2>Who are you caring for now?</h2><ul class="kids">${l.map(([id,k])=>as(id,()=>{const dob=D(k.dob),a=age(),d=a<0?[]:tasks().filter(t=>!t.off&&t.freq==='daily'&&inAge(t,a)),n=d.filter(t=>cnt(t)>=t.times).length,day=col(`kids/${id}/log`).filter(([i,x])=>i.startsWith('d-')&&Object.values(x.counts||{}).some(c=>c)).map(([i])=>i.slice(2)).sort().pop();
+    return `<li><button class="call go" id="go-${esc(id)}" data-a="open" data-id="${esc(id)}" aria-label="Continue with ${esc(k.name)}"><span class="kt"><b>${esc(k.name)}</b><span>${a<0?'Due '+fmt(dob,1):ageText(dob,on())+' old, born '+fmt(dob,1)}</span><span class="soft">${[d.length&&`${n} of ${d.length} daily tasks done today`,day?'Last daily entry '+(day===iso(now())?'today':fmt(D(day))):'No daily entries yet'].filter(Boolean).join('. ')}</span></span><span class="b">Continue</span></button></li>`})).join('')}</ul><div class="bar" style="justify-content:flex-start"><button class="b l" id="ac" data-a="kid" data-id="">Add a child</button><button class="b l" id="fo" data-a="folder">Look in another folder</button><button class="b t" id="yd" data-a="data">Your data</button></div></div>`};
+
+/* ---------- views ---------- */
+const V={
+setup(){return `<div class="wrap one">${idb?`<div class="call" style="margin:0 0 26px;max-width:640px"><h3>Already added a child?</h3><p style="margin:6px 0 10px">${home()?`No child files were found in the app’s folder${home().name?`, “${esc(home().name)}”`:''}. `:''}Choose the folder that has your “baby-care-…” files.</p><button class="b l" id="fo" data-a="folder">Choose a folder</button> <button class="b t" id="yd" data-a="data">Other options</button></div>`:''}<h2>Who is this for?</h2><p class="soft" style="margin:6px 0 20px;max-width:60ch">Enter a birth date and the daily, weekly and monthly lists, milestones and vaccine dates fill in by themselves.</p><form class="set" id="f-kid" data-id="">${kidForm({})}<div class="bar" style="justify-content:flex-start"><button class="b">Save and start</button><button type="button" class="b l" id="ex" data-a="demo">See an example first</button></div></form></div>`},
+today(){
+  const a=age(),k=kid(),all=tasks().filter(t=>!t.off),is=iso(now())===ui.date,born=a>=0;
+  const act=f=>born?all.filter(t=>t.freq===f&&inAge(t,a)):[],dl=act('daily'),done=dl.filter(t=>cnt(t)>=t.times).length;
+  const wk=act('weekly').sort((x,y)=>(+y.day===on().getDay()&&y.day!==''&&y.day!=null)-(+x.day===on().getDay()&&x.day!==''&&x.day!=null));
+  const one=all.filter(t=>t.freq==='once'&&(()=>{const d=days(on(),D(t.date));return t.built&&t.from<0&&born?false:d<=(born?30:120)&&(d>=(t.built?-60:-365))&&(!rec('t-'+t.id)||rec('t-'+t.id).d===ui.date)})()).sort((x,y)=>x.date<y.date?-1:1);
+  const up=[...visits(),...health()].filter(i=>['due','soon'].includes(state(i))).sort((x,y)=>x.from-y.from).slice(0,5),late=[...visits(),...health()].filter(i=>state(i)==='late').length;
+  const li=(h,l,e)=>`<h2 style="margin-top:30px">${h}</h2>${l.length?`<ul>${l.join('')}</ul>`:`<p class="soft" style="margin-top:6px">${e}</p>`}`;
+  return `<div class="two"><section>${nudge()}<div class="bar"><h2>${is?'Today':on().toLocaleDateString('en-US',{weekday:'long'})}<span class="soft" style="font:600 16px Nunito,sans-serif"> ${fmt(on())}</span></h2><div class="day">${is?'':'<button class="b t" id="d0" data-a="day0" style="width:auto;border-radius:22px;font-size:16px">Today</button>'}<button id="dm" data-a="day" data-id="-1" aria-label="Day before">‹</button><button id="dp" data-a="day" data-id="1" aria-label="Day after">›</button></div></div>
+  ${born?`<div class="prog"><i style="width:${dl.length?done/dl.length*100:0}%"></i></div><p class="soft">${dl.length?`${done} of ${dl.length} daily tasks done`:'No daily tasks at this age. Add your own below.'}</p>`:`<p style="margin-top:12px">Daily, weekly and monthly lists start on the birth date. Until then, here is what to get ready.</p>`}
+  ${Object.keys(CATS).map(c=>{const l=dl.filter(t=>t.cat===c);return l.length?`<div class="grp">${ico(c)}<h3>${CATS[c]}</h3></div><ul>${l.map(trow).join('')}</ul>`:''}).join('')}
+  <p style="margin-top:20px"><button class="b" id="add" data-a="task" data-id="">Add a task</button></p></section>
+  <aside>${born?li('This week',wk.map(trow),'Nothing weekly at this age.').replace('margin-top:30px','')+li('This month',act('monthly').map(trow),'Nothing monthly at this age.'):''}
+  ${one.length?li('One-time jobs',one.map(t=>row({id:t.id,a:'once',open:'task',title:t.title,sub:(D(t.date)<on()?'Was due ':'By ')+fmt(D(t.date))+(t.note?'. '+t.note:''),n:rec('t-'+t.id)?1:0}))):''}
+  ${li('Next vaccines and checkups',up.map(hrow),'All recorded.')}${late?`<p style="margin-top:12px"><button class="b l" id="golate" data-a="tab" data-id="health">${pl(late,'earlier item')} not recorded</button></p>`:''}
+  ${born&&a<72?`<div class="try"><h3>Try this now</h3><p>${FOCUS[stageOf(mAge())]}</p></div>`:''}</aside></div>`},
+milestones(){
+  const a=mAge(),s=ui.stage??stageOf(a),cp=CP.find(c=>c>=s),dob=D(kid().dob),m=MS[cp],all=Object.entries(m).flatMap(([d,l])=>l.map((t,i)=>`m-${cp}-${d}${i}`)),got=all.filter(rec).length,past=a>=cp;
+  const fs=[...FIRSTS.map((t,i)=>['f-'+i,t]),...Object.entries(docs.get(`kids/${kidId()}/book/records`)?.r||{}).filter(([i,r])=>i.startsWith('fx')&&r.s).map(([i,r])=>[i,r.t])];
+  return `<div class="wrap one"><div class="bar"><h2>${s===cp?'By '+long(cp):`Working toward ${long(cp)}`}</h2><button class="b l" id="copy" data-a="copy">Copy summary for the doctor</button></div>
+  <p class="soft" style="margin-top:6px;max-width:70ch">${s===cp?'':`The CDC has no separate checklist at ${long(s)}. These are the next ones to watch for. `}Most children, 75% or more, do these by ${long(cp)} (${fmt(addM(dob,cp),1)}).${+kid().early&&a<24?' Your list uses corrected age because of the early birth.':''}</p>
+  <div class="prog"><i style="width:${got/all.length*100}%"></i></div><p class="soft">${got} of ${all.length} seen</p>
+  <div class="dom">${Object.entries(m).map(([d,l])=>`<div><div class="grp"><h3>${DOM[d]}</h3></div><ul>${l.map((t,i)=>{const id=`m-${cp}-${d}${i}`,r=rec(id);return row({id,a:'mile',open:'rec',title:t,sub:r?[r.d&&'Seen '+fmt(D(r.d)),r.n].filter(Boolean).join('. '):'',n:r?1:0})}).join('')}</ul></div>`).join('')}</div>
+  <div class="call"><h3>${past&&got<all.length?'Some are not ticked yet':'If something worries you'}</h3><p style="margin-top:6px">Tell the doctor if your child misses a milestone or loses a skill they had, and ask about developmental screening. You can also contact your state’s early intervention program yourself: <a href="https://www.cdc.gov/FindEI">cdc.gov/FindEI</a>. No referral is needed.</p></div>
+  <div class="try"><h3>Try this at ${long(s)}</h3><p>${FOCUS[s]}</p></div>
+  <div class="bar" style="margin-top:36px"><h2>Firsts to remember</h2><button class="b" id="addf" data-a="first">Add a first</button></div>
+  <ul class="dom">${fs.map(([id,t])=>{const r=rec(id);return row({id,a:'rec',open:'rec',title:t,sub:r?[r.d&&fmt(D(r.d),1),r.n].filter(Boolean).join('. '):'',n:r?1:0})}).join('')}</ul></div>`},
+health(){
+  const h=health(),vs=visits(),items=[...h,...vs],late=items.filter(i=>state(i)==='late'),given=h.filter(i=>state(i)==='done').length;
+  const next=vs.find(v=>['due','soon'].includes(state(v)));
+  const sec=(id,title,sub,l,note,open)=>{const left=l.filter(i=>!['done','skip'].includes(state(i))).length;return `<details data-k="${id}" ${(ui.open[id]??open)?'open':''}><summary><h3>${title}</h3><span class="soft">${sub}${left?'':' · all recorded'}</span></summary><div class="in">${note?`<p class="scr">${note}</p>`:''}<ul>${l.map(hrow).join('')}</ul></div></details>`};
+  return `<div class="wrap one"><div class="bar"><div><h2>Vaccines and checkups</h2><p class="soft" style="margin-top:6px">${pl(given,'dose')} recorded. Tap any line to add the date and notes.</p></div>${downloads||ui.demo?'<button class="b l" id="ics" data-a="ics">Add dates to my calendar</button>':''}</div>
+  ${late.length?`<div class="call"><h3>${pl(late.length,'earlier item')} not recorded</h3><p style="margin:6px 0 10px">If your child already had these, record them together. If any were missed, ask the doctor about catching up.</p><button class="b" id="bulk" data-a="bulk">Mark earlier items as done</button></div>`:''}
+  ${sec('seas','Flu, RSV and other seasonal','Every fall',h.filter(i=>i.at==='s'),'',h.some(i=>i.at==='s'&&state(i)==='due'))}
+  ${vs.map(v=>sec('v'+v.at,v.name,fmt(v.from,1),[v,...h.filter(i=>i.at===v.at)],'',v===next)).join('')}
+  <div class="call"><h3>When to call right away</h3><ul style="margin-top:6px"><li><b>Under 3 months with 100.4°F (38°C) or higher:</b> call the doctor now, day or night.</li><li><b>Trouble breathing, blue lips, a seizure, or can’t be woken:</b> call 911.</li><li><b>Swallowed something harmful:</b> Poison Help, 1-800-222-1222.</li></ul></div></div>`},
+tasks(){
+  const s=ui.stage??stageOf(age());
+  return `<div class="wrap one"><div class="bar"><h2>All tasks</h2><button class="b" id="add2" data-a="task" data-id="">Add a task</button></div><p class="soft" style="margin-top:6px">Pick an age on the ruler to see what is planned. Turn off anything you don’t need.</p>
+  <div class="fil"><input id="q" type="search" placeholder="Search every age" aria-label="Search tasks" value="${esc(ui.q)}"><select id="fr" aria-label="How often">${[['all','Every type'],['daily','Daily'],['weekly','Weekly'],['monthly','Monthly'],['once','One-time']].map(([v,t])=>`<option value="${v}" ${ui.freq===v?'selected':''}>${t}</option>`).join('')}</select></div><div id="tl"></div></div>`}
+};
+function taskList(){
+  const s=ui.stage??stageOf(age()),q=ui.q.trim().toLowerCase(),i=STAGES.indexOf(s),end=STAGES[i+1]??72;
+  const l=tasks().filter(t=>(ui.freq==='all'||t.freq===ui.freq)&&(q?(t.title+' '+t.note+' '+CATS[t.cat]).toLowerCase().includes(q):t.freq==='once'?t.from>=(s?s:-9)&&t.from<end:t.from<end&&(t.to>s||t.to>=60)));
+  const F={daily:'Daily',weekly:'Weekly',monthly:'Monthly',once:'One-time'};
+  return `<h3>${q?pl(l.length,'match').replace('matchs','matches'):'At '+long(s)}</h3>`+Object.keys(F).map(f=>{const g=l.filter(t=>t.freq===f);return g.length?`<div class="grp"><h3>${F[f]}</h3></div><ul class="dom">${g.map(t=>row({id:t.id,a:'off',open:'task',title:t.title,sub:(t.off?'Turned off':t.freq==='once'?fmt(D(t.date),1):`${t.times>1?t.times+' times a '+{daily:'day',weekly:'week',monthly:'month'}[f]+', ':''}${ageRange(t)}`),n:t.off?0:1})).join('')}</ul>`:''}).join('')+(l.length?'':'<p class="soft" style="margin-top:12px">Nothing here. Add a task to fill it.</p>')}
+const mo=m=>m<1&&m>0?Math.round(m*4.3)+' weeks':long(m);
+const ageRange=t=>t.to>=60?(t.from?'from '+mo(t.from):'birth to 5 years'):mo(t.from)+' to '+mo(t.to);
+
+/* ---------- drawing ---------- */
+const last={};
+const paint=(el,h)=>{if(last[el.id]===h)return;last[el.id]=h;const f=document.activeElement?.id;el.innerHTML=h;if(f&&document.activeElement?.id!==f&&!dlg.open)$(f)?.focus({preventScroll:true})};
+function draw(){
+  if(iso(now())!==ui.day){if(ui.date===ui.day)ui.date=iso(now());ui.day=iso(now())}
+  sync();const id=kidId();$('demo').hidden=!ui.demo;$('sv').style.display=ui.demo?'none':'';
+  if(!id){$('nav').hidden=true;paint($('ruler'),'');paint($('who'),'');paint($('toy'),toy(60));$('title').textContent='Baby care checklist';
+    if(mode==='wait'||(mode==='db'&&!loaded)){$('say').textContent=late?'This is taking longer than usual. Your entries are safe, and will show once the connection is back.':'Opening your checklist…';paint(main,late?'<div class="wrap one"><button class="b l" id="ex" data-a="demo">Look at an example meanwhile</button></div>':'');return}
+    $('say').textContent='Daily, weekly and monthly care from birth to 5 years.';if(last.main!=='setup'){main.innerHTML=V.setup();last.main='setup'}return}
+  if(ui.choose&&!ui.demo&&mode==='local'){$('nav').hidden=true;paint($('ruler'),'');paint($('who'),'');paint($('toy'),toy(60));$('title').textContent='Welcome back';$('say').textContent=saved();paint(main,chooser());return}
+  const k=kid(),dob=D(k.dob),a=age(),st=stageOf(a),l=kids();
+  paint($('who'),(l.length>1?`<select id="pick" aria-label="Child">${l.map(([i,c])=>`<option value="${esc(i)}" ${i===id?'selected':''}>${esc(c.name)}</option>`).join('')}</select>`:'')+`<button class="b t" id="ed" data-a="kid" data-id="${esc(id)}">Edit details</button><button class="b t" id="ac" data-a="kid" data-id="">Add a child</button>${mode==='local'&&!ui.demo?'<button class="b t" id="yd" data-a="data">Your data</button>':''}`);
+  $('title').textContent=a<0?`${k.name} is due in ${pl(-days(dob,on()),'day')}`:`${k.name} is ${ageText(dob,on())} old`;
+  $('say').textContent=a<0?'Due '+fmt(dob,1):`Born ${fmt(dob,1)}${a>=3&&a<24?` · ${Math.floor(days(dob,on())/7)} weeks`:''}${mode==='local'&&!ui.demo?' · '+saved():''}`;
+  paint($('toy'),toy(a));
+  const sel=['milestones','tasks'].includes(ui.tab)?ui.stage??(ui.tab==='milestones'?stageOf(mAge()):st):null;
+  const fresh=!last.ruler;paint($('ruler'),STAGES.map(s=>`<button id="s-${s}" data-a="stage" data-id="${s}" class="${s===st&&a>=0?'now':''} ${s===sel?'on':''}" ${s===sel?'aria-current="true"':''} aria-label="${long(s)}${s===st?', current age':''}">${lab(s)}</button>`).join(''));
+  if(fresh||draw.k!==id){draw.k=id;const r=$('ruler'),b=$('s-'+st);r.scrollLeft=b.offsetLeft-r.clientWidth/2+30}
+  $('nav').hidden=false;paint($('tabs'),[['today','Today'],['milestones','Milestones'],['health','Health'],['tasks','Tasks']].map(([t,n])=>`<button id="t-${t}" data-a="tab" data-id="${t}" ${ui.tab===t?'aria-current="page"':''}>${n}</button>`).join(''));
+  if(ui.tab==='tasks'){if(!$('tl')||last.main!=='tasks'){main.innerHTML=V.tasks();last.main='tasks';last.tl=null}paint($('tl'),taskList())}else paint(main,V[ui.tab]());
+}
+
+/* ---------- dialogs ---------- */
+const kidForm=k=>`<label>Name or nickname<input id="kn" required maxlength="40" autocomplete="off" value="${esc(k.name)}"></label><label>Birth date <small>or due date</small><input id="kd" type="date" required min="2018-01-01" max="${iso(addD(now(),300))}" value="${esc(k.dob)}"></label><div class="pair"><label>Weeks early <small>if any</small><input id="ke" type="number" min="0" max="18" inputmode="numeric" value="${esc(k.early||'')}"></label><label>Milk<select id="kf">${[['breast','Breast milk'],['mixed','Both'],['formula','Formula']].map(([v,t])=>`<option value="${v}" ${k.feed===v?'selected':''}>${t}</option>`).join('')}</select></label></div>`;
+const btns=(x='')=>`<div class="bar"><div><button class="b">Save</button> <button type="button" class="b t" data-a="close">Cancel</button></div>${x}</div>`;
+const opt=(l,v)=>l.map(([a,t])=>`<option value="${a}" ${String(a)===String(v??'')?'selected':''}>${t}</option>`).join('');
+let cur=null,dirty=false;
+function openDlg(kind,id){cur={kind,id};let h='';
+  if(kind==='kid'){const k=id?docs.get('kids/'+id):{};h=`<h2 id="dt">${id?'Edit details':'Add a child'}</h2><form id="f-kid" data-id="${esc(id)}">${kidForm(k)}${btns(id?`<button type="button" class="b t" data-a="rmkid" data-id="${esc(id)}">Delete child</button>`:'')}</form>`}
+  if(kind==='task'){const t=id?tasks().find(t=>t.id===id):{freq:'daily',times:1,cat:'care',from:Math.max(0,stageOf(age())),to:60,date:ui.date};if(!t)return;
+    const ages=[...new Set([...STAGES,t.from,t.to].filter(m=>m>=0))].sort((a,b)=>a-b),once=t.freq==='once';
+    h=`<h2 id="dt">${id?'Edit task':'Add a task'}</h2><form id="f-task" data-id="${esc(id)}"><label>Task<input id="tn" required maxlength="90" autocomplete="off" value="${esc(t.title)}"></label><div class="pair"><label>How often<select id="tf">${opt([['daily','Daily'],['weekly','Weekly'],['monthly','Monthly'],['once','One time']],t.freq)}</select></label><label data-if="rep">Times each<input id="tt" type="number" min="1" max="30" inputmode="numeric" value="${t.times}"></label><label data-if="once">Date<input id="td" type="date" value="${esc(t.date||ui.date)}"></label></div>
+    <label data-if="weekly">Best day <small>optional</small><select id="tw">${opt([['','Any day'],...['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'].map((d,i)=>[i,d])],t.day)}</select></label>
+    <div class="pair" data-if="rep"><label>From age<select id="ta">${opt(ages.filter(m=>m<60).map(m=>[m,mo(m)]),once?0:t.from)}</select></label><label>Until age<select id="tb">${opt(ages.filter(m=>m>0).map(m=>[m,m>=60?'5 years':mo(m)]),once?60:t.to)}</select></label></div>
+    <label>Group<select id="tc">${opt(Object.entries(CATS),t.cat)}</select></label><label>Notes<textarea id="to" rows="3" maxlength="400">${esc(t.note)}</textarea></label>${btns(id?(t.built?(docs.has(`kids/${kidId()}/tasks/${id}`)?`<button type="button" class="b t" data-a="rmtask" data-id="${esc(id)}">Reset to original</button>`:`<button type="button" class="b t" data-a="off" data-id="${esc(id)}">Turn off</button>`):`<button type="button" class="b t" data-a="rmtask" data-id="${esc(id)}">Delete</button>`):'')}</form>`}
+  if(kind==='rec'){const x=[...health(),...visits()].find(i=>i.id===id),r=rec(id),m=id.match(/^m-(\d+)-(.)(\d+)$/),name=x?x.name:m?MS[m[1]][m[2]][m[3]]:r?.t||FIRSTS[id.slice(2)]||'',d=r?.d||(r?'':x&&now()>x.to?iso(x.from):iso(now()));
+    h=`<h2 id="dt">${esc(name)}</h2>${x?.note?`<p class="soft" style="margin:6px 0 12px">${esc(x.note)}</p>`:'<p style="height:12px"></p>'}<form id="f-rec" data-id="${esc(id)}"><fieldset>${[['done',x?'Done':'Happened'],...(x?[['skip','Not needed']]:[]),['','Not yet']].map(([v,t],i)=>`<label><input type="radio" name="rs" id="rs${i}" value="${v}" ${(r?r.s:'done')===v?'checked':''}>${t}</label>`).join('')}</fieldset><label>Date<input id="rd" type="date" max="${iso(now())}" value="${esc(d)}"></label><label>Notes <small>${x?'clinic, brand, weight, reaction':'optional'}</small><textarea id="rn" rows="3" maxlength="600">${esc(r?.n)}</textarea></label>${btns()}</form>`}
+  if(kind==='first')h=`<h2 id="dt">Add a first</h2><form id="f-first"><label>What happened?<input id="fn" required maxlength="80" placeholder="First snow day" autocomplete="off"></label><label>Date<input id="fd" type="date" max="${iso(now())}" value="${iso(now())}"></label>${btns()}</form>`;
+  if(kind==='data'){const has=kids().length>0;h=`<h2 id="dt">Your data</h2><p style="margin:10px 0">${idb?'Entries are stored in this browser, on this computer. They are not sent anywhere.':'This browser is only offering basic storage. Save a backup often.'}</p>
+    ${canFile()||home()?`<h3>One file per child</h3>${home()?`<p style="margin:6px 0 4px">In ${file.h?'the':'the app’s own folder,'} <b>${esc(home().name)}</b>${file.h?' folder':''}, ${file.state==='off'?'waiting for the app’s server. Run start.cmd to update them':fileBad()?'which '+FILEMSG[file.state]+(file.bad?' ('+esc(file.bad)+')':''):'updated by itself'}:</p><ul style="margin-bottom:12px;overflow-wrap:anywhere">${kids().map(([i,k])=>`<li>${esc(file.names[i]||k.name)} <span class="soft">${ago(file.copies[i])}</span></li>`).join('')||'<li class="soft">No children yet</li>'}</ul><div class="bar" style="justify-content:flex-start">${fileBad()?`<button class="b" data-a="reconnect">${file.state==='ask'?'Reconnect':'Try again'}</button>`:''}<button class="b l" data-a="folder">${canFile()?'Use another folder':'Open files from a folder'}</button>${file.h?'<button class="b t" data-a="unlink">Stop using this folder</button>':''}</div>`
+      :`<p style="margin:6px 0 12px">Choose a folder, such as a new “Baby care” folder in Documents. The app keeps a file for each child there. Choose the same folder in Chrome and Edge and both show the same entries.</p><div class="bar" style="justify-content:flex-start"><button class="b" data-a="folder">Choose a folder</button></div>`}`:''}
+    <h3 style="margin-top:22px">Copies by hand</h3><p style="margin:6px 0 12px">${canFile()||home()?'':'This browser can’t keep files up to date by itself. To move to another browser, save each child’s file here and open it there. '}Opening a file adds to what is here, and the newest change to each entry is kept.</p>
+    <div class="bar" style="justify-content:flex-start">${kids().map(([i,k])=>`<button class="b l sf" data-a="backup" data-id="${esc(i)}">Save ${esc(k.name)}’s file</button>`).join('')}${idb?'<button class="b l" data-a="restore">Open a file</button>':''}</div><input type="file" id="bf" accept=".json,application/json" aria-label="Saved files" multiple hidden><p style="margin-top:16px"><button class="b t" data-a="close">Close</button></p>`}
+  if(kind==='sure')h=`<h2 id="dt">Delete ${esc(docs.get('kids/'+id)?.name)}?</h2><p style="margin:10px 0 16px">This removes the profile and every entry for this child. It can’t be undone.</p><div class="bar"><button class="b" data-a="rmsure" data-id="${esc(id)}">Delete everything</button><button class="b t" data-a="close">Keep</button></div>`;
+  if(kind==='text')h=`<h2 id="dt">Copy this</h2><p style="margin:6px 0 12px">Select the text and copy it.</p><textarea rows="12" id="ct" readonly>${esc(id)}</textarea><p><button class="b" data-a="close">Close</button></p>`;
+  dlg.innerHTML=h;dirty=false;fields();if(!dlg.open)dlg.showModal()}
+const badFile=e=>{if(e?.name!=='AbortError')toast(e?.bad?'That is not a file from this app, or it is damaged. Nothing was changed.':'That file could not be opened. Nothing was changed.')};
+const fields=()=>{const f=$('tf')?.value;for(const e of dlg.querySelectorAll('[data-if]')){const w=e.dataset.if;e.hidden=w==='rep'?f==='once':w!==f}};
+let tm;function toast(t,undo){const e=$('toast');e.innerHTML=`<span>${esc(t)}</span>${undo?'<button class="b t" id="undo">Undo</button>':'<span style="width:10px"></span>'}`;e.hidden=false;if(undo)$('undo').onclick=()=>{undo();e.hidden=true};clearTimeout(tm);tm=setTimeout(()=>e.hidden=true,7000)}
+
+/* ---------- actions ---------- */
+const bump=(id,n)=>{const t=tasks().find(t=>t.id===id);if(!t)return;patch(logPath(t.freq),{counts:{[id]:Math.max(0,n(cnt(t),t.times))}})};
+const tpath=id=>`kids/${kidId()}/tasks/${id}`;
+const go=t=>{ui.tab=t;ui.stage=null;ui.q='';try{location.hash=t}catch{}last.main=null;draw();const y=$('nav').offsetTop;if(scrollY>y)scrollTo(0,y)};
+const A={
+  tab:go,day:n=>{ui.date=iso(addD(on(),+n));draw()},day0(){ui.date=iso(now());draw()},
+  stage(s){ui.stage=+s;if(ui.tab!=='tasks'&&ui.tab!=='milestones'){ui.tab='milestones';try{location.hash='milestones'}catch{}}draw()},
+  bump:id=>bump(id,(c,t)=>t===1?(c?0:1):c+1),less:id=>bump(id,c=>c-1),
+  once(id){const r=rec('t-'+id);setRec('t-'+id,r?{}:{s:'done',d:ui.date});if(!r)toast('Done',()=>setRec('t-'+id,{}))},
+  mile(id){const r=rec(id);if(r){setRec(id,{});toast('Marked as not yet',()=>setRec(id,r))}else{setRec(id,{s:'done',d:iso(now())});toast('Seen today. Tap the line to change the date.',()=>setRec(id,{}))}},
+  rec:id=>openDlg('rec',id),task:id=>openDlg('task',id),kid:id=>openDlg('kid',id),first:()=>openDlg('first'),close:()=>dlg.close(),
+  off(id){const t=tasks().find(t=>t.id===id);patch(tpath(id),{off:!t.off});if(dlg.open)dlg.close();if(!t.off)toast('Turned off',()=>patch(tpath(id),{off:false}))},
+  rmtask(id){const o=docs.get(tpath(id));del(tpath(id));dlg.close();toast(id.startsWith('c-')?'Task deleted':'Back to original',()=>put(tpath(id),o))},
+  rmkid:id=>openDlg('sure',id),
+  async rmsure(id){dlg.close();const own=[...docs.keys()].filter(k=>k.startsWith(`kids/${id}/`));const logs=mode==='db'&&!ui.demo?await db.collection(`kids/${id}/log`).get().then(s=>s.docs.map(d=>`kids/${id}/log/${d.id}`)).catch(()=>[]):[];last.main=null;del('kids/'+id);for(const p of new Set([...own,...logs]))del(p);if(mode==='local'&&!ui.demo)dropOld(id);toast('Deleted')},
+  data:()=>openDlg('data'),restore:()=>$('bf').click(),
+  open(id){ui.kid=id;ls.set('kid',id);ui.choose=false;ui.stage=null;last.main=null;scrollTo(0,0);draw();
+    if(file.h)askFolder(file.h).then(fileSync,()=>{})}, // the tap lets the browser ask again after a restart
+  async folder(){if(!canFile())return $('bd').click();try{const h=await showDirectoryPicker({id:'baby-care',mode:'readwrite',startIn:'documents'});await useFolder(h);if(dlg.open)kids().length?openDlg('data'):dlg.close();if(file.state==='ok')toast(kids().length?'Each child now has a file in that folder':'No child files in that folder yet. Add a child to create the first one.')}catch(e){if(e?.name!=='AbortError')toast('That folder could not be used. Try a new folder inside Documents.')}},
+  later(){file.later=Date.now();setMeta('later',file.later).catch(()=>{});draw()},
+  async reconnect(){try{if(file.h)await askFolder(file.h);await fileSync();if(file.state==='ok')toast('Files are up to date')}catch{toast('The folder could not be reconnected.')}},
+  async unlink(){file.h=null;file.state='none';await setMeta('dir',null).catch(()=>{});tell('file');await fileSync();draw();openDlg('data')},
+  async backup(id){try{const all=idb?await readAll():Object.fromEntries([...real].map(([p,v])=>[p,recOf(p,v,1)])),m=ofKid(all,id);saveBlob({filename:fileName(id,m['kids/'+id]),data:fileText(m)});if(idb)await copied([id]);draw();openDlg('data');toast('File sent to your downloads')}catch{toast('The file was not saved.')}},
+  bulk(){const l=[...health(),...visits()].filter(i=>state(i)==='late'),mk=s=>({r:Object.fromEntries(l.map(i=>[i.id,{s,d:'',n:''}]))}),p=`kids/${kidId()}/book/records`;patch(p,mk('done'));toast(pl(l.length,'item')+' marked done, without dates',()=>patch(p,mk('')))},
+  demo(){ui.demo=true;docs=new Map();const dob=addD(addM(now(),-4),-12);docs.set('kids/demo',{name:'Sample baby',dob:iso(dob),early:0,feed:'breast'});const r={};
+    for(const i of[...health(),...visits()])if(i.at!=='s'&&i.at<4)r[i.id]={s:'done',d:iso(i.from),n:''};for(const d in MS[2])MS[2][d].forEach((_,i)=>r[`m-2-${d}${i}`]={s:'done',d:iso(addD(dob,40+i*7)),n:''});for(const i of['s0','s1','l0','c0','m0','m3'])r['m-4-'+i]={s:'done',d:iso(addD(now(),-9)),n:''};r['f-0']={s:'done',d:iso(addD(dob,44)),n:'During a diaper change'};r['f-1']={s:'done',d:iso(addD(dob,14)),n:''};
+    docs.set('kids/demo/book/records',{r});docs.set(logPath('daily'),{counts:{feed3:4,vitd:1,wipe:1,gums:1,tummy2:2,diaper1:4,crib:1,talk:1}});docs.set(logPath('weekly'),{counts:{bath:2,nails:1,sheets:1}});docs.set(logPath('monthly'),{counts:{photo:1,alarm:1}});last.main=null;scrollTo(0,0);draw()},
+  leave(){ui.demo=false;docs=real;ui.date=iso(now());ui.stage=null;ui.tab='today';last.main=null;scrollTo(0,0);draw()},
+  copy(){const k=kid(),dob=D(k.dob),s=ui.stage??stageOf(mAge()),cp=CP.find(c=>c>=s),L=[`${k.name}, born ${fmt(dob,1)}, ${ageText(dob,now())} old`+(+k.early?`, ${k.early} weeks early`:''),'',`CDC milestones by ${long(cp)}`];
+    for(const d in MS[cp])MS[cp][d].forEach((t,i)=>{const r=rec(`m-${cp}-${d}${i}`);L.push(`[${r?'x':' '}] ${t}${r?.d?' ('+fmt(D(r.d),1)+')':''}${r?.n?' - '+r.n:''}`)});
+    L.push('','Vaccines recorded');const g=health().filter(i=>state(i)==='done');L.push(...(g.length?g.map(i=>`${i.name}: ${rec(i.id).d?fmt(D(rec(i.id).d),1):'date not entered'}`):['None yet']));const t=L.join('\n');
+    (navigator.clipboard?.writeText(t)??Promise.reject()).then(()=>toast('Summary copied'),()=>openDlg('text',t))},
+  async ics(){const f=d=>iso(d).replace(/-/g,''),e=s=>s.replace(/([,;\\])/g,'\\$1'),h=health(),ev=[];const fold=l=>l.match(/.{1,60}/gu).join('\r\n '),add=(i,name,desc)=>ev.push('BEGIN:VEVENT','UID:'+i.id+'-'+kidId()+'@baby-care-checklist','DTSTAMP:'+f(now())+'T000000Z','DTSTART;VALUE=DATE:'+f(i.from<now()?now():i.from),fold('SUMMARY:'+e(kid().name+': '+name)),fold('DESCRIPTION:'+e(desc)),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Reminder','TRIGGER:-P7D','END:VALARM','END:VEVENT');
+    const ok=i=>['due','soon'].includes(state(i));for(const v of visits())if(ok(v))add(v,v.name,'Vaccines around this visit: '+(h.filter(i=>i.at===v.at&&ok(i)).map(i=>i.name).join(', ')||'none planned')+'. '+v.note);for(const i of h)if(i.at==='s'&&ok(i))add(i,i.name,i.note);
+    if(ui.demo&&!downloads)return toast('Calendar files work once your own baby is set up.');
+    try{await downloads.save({filename:'baby-health-dates.ics',data:['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Baby care checklist//EN',...ev,'END:VCALENDAR',''].join('\r\n')});toast('Open the file to add the dates to your calendar')}catch{toast('The calendar file was not saved.')}}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b){e.preventDefault();A[b.dataset.a]?.(b.dataset.id)}else if(e.target===dlg)leaveDlg()});
+// A click outside a form keeps what was typed. Cancel and Esc still discard it.
+const leaveDlg=()=>{const f=dlg.querySelector('form');if(f&&dirty)f.requestSubmit();else dlg.close()};
+dlg.addEventListener('input',()=>dirty=true);
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,id=f.dataset.id,v=i=>$(i).value.trim();
+  const g=i=>f.querySelector('#'+i).value.trim();
+  if(f.id==='f-kid'){if(ui.demo&&!id){ui.demo=false;docs=real}const n=id||'k'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),o={name:g('kn')||'Baby',dob:g('kd'),early:+g('ke')||0,feed:g('kf')};if(!okDate(o.dob))return;if(dlg.open)dlg.close();ui.kid=n;if(!ui.demo)ls.set('kid',n);last.main=null;if(!id){ui.choose=false;ui.tab='today';ui.stage=null;scrollTo(0,0)}patch('kids/'+n,o)}
+  if(f.id==='f-task'){const fr=v('tf'),t={title:v('tn'),freq:fr,times:fr==='once'?1:Math.max(1,+v('tt')||1),cat:v('tc'),note:v('to'),day:fr==='weekly'?v('tw'):''};if(!t.title)return;if(fr==='once'){if(!okDate(v('td')))return toast('Pick a date first');t.date=v('td')}else{t.from=+v('ta');t.to=+v('tb');if(t.to<=t.from)return toast('“Until age” must be later than “from age”')}dlg.close();patch(tpath(id||'c-'+Date.now().toString(36)+Math.random().toString(36).slice(2,5)),t);toast(id?'Task saved':'Task added')}
+  if(f.id==='f-rec'){const s=f.querySelector('[name=rs]:checked').value,o=rec(id);const t=o?.t?{t:o.t}:{};setRec(id,s?{s,d:s==='done'?v('rd'):'',n:v('rn'),...t}:{...t});dlg.close();toast('Saved',()=>setRec(id,o||{}))}
+  if(f.id==='f-first'){if(!v('fn'))return;setRec('fx'+Date.now().toString(36),{s:'done',d:v('fd'),t:v('fn')});dlg.close();toast('Added')}});
+document.addEventListener('input',e=>{if(e.target.id==='q'){ui.q=e.target.value;paint($('tl'),taskList())}});
+document.addEventListener('change',async e=>{const whole=e.target.id==='bd';if(!whole&&e.target.id!=='bf'||!e.target.files[0])return;
+  const list=[...e.target.files].filter(f=>!whole||CHILDFILE.test(f.name));if(!list.length){e.target.value='';return toast('No child files in that folder.')}
+  try{const none=!kids().length;let d={};for(const f of list)d=mergeDocs(d,parseData(await f.text()));adopt(await change(d,true),true);tell('*');fileSoon();keep();if(dlg.open)dlg.close();last.main=null;none?found():draw();e.target.value='';toast('File opened')}catch(x){e.target.value='';badFile(x)}});
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='theme'){document.documentElement.dataset.look=t.value;ls.set('theme',t.value)}if(t.id==='tf')fields();if(t.id==='fr'){ui.freq=t.value;draw()}if(t.id==='pick'){ui.kid=t.value;ls.set('kid',t.value);ui.stage=null;last.main=null;draw()}});
+document.addEventListener('toggle',e=>{if(e.target.dataset?.k)ui.open[e.target.dataset.k]=e.target.open},true);
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(V[h]&&h!=='setup'&&h!==ui.tab)go(h)});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw()});
+
+/* ---------- start ---------- */
+$('theme').value=document.documentElement.dataset.look||'auto';
+const vals=()=>[...document.querySelectorAll('dialog[open] input,dialog[open] select,dialog[open] textarea,main form input,main form select')].filter(e=>e.id).map(e=>[e.id,e.type==='radio'?e.checked:e.value]);
+async function start(d){
+  if(d?.ui){const demo=d.ui.demo;ui={...ui,...d.ui,demo:false};if(demo)A.demo()}else{const h=location.hash.slice(1);if(V[h]&&h!=='setup')ui.tab=h}
+  draw();
+  const back=()=>{if(!d?.vals)return;if(d.cur&&kidId())openDlg(d.cur.kind,d.cur.id);if(!d.cur||dlg.open)for(const[i,v]of d.vals){const e=$(i);if(e)typeof v==='boolean'?e.checked=v:e.value=v}if(dlg.open)fields();d=null};
+  if(ui.demo)back();
+  const timer=setTimeout(()=>{if(!loaded){late=true;draw()}},10000);
+  const use=n=>window.claude?.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);
+  use('downloads').then(x=>{downloads=x;if(x)draw()});
+  db=await use('db');
+  if(db)mode='db';else{await openLocal();mode='local';loaded=true;downloads??={save:async f=>saveBlob(f)};installable()}
+  draw();const w=setInterval(()=>{if(loaded){clearInterval(w);clearTimeout(timer);late=false;draw();back()}},150);
+}
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({ui,cur:dlg.open?cur:null,vals:vals()}));
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script></body></html>

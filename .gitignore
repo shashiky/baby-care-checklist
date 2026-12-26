@@ -1,0 +1,6 @@
+# Children's entries. Never commit or publish these.
+baby-care-*.json
+baby-care-*.part
+phone-test/
+__pycache__/
+.vs/
