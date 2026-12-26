@@ -8,6 +8,12 @@ A checklist app for parents of children from birth to 5 years. Enter a birth dat
 
 Parents tick things off, change or add tasks, and copy a summary for the doctor. It is a planner, not medical advice.
 
+## Use it
+
+**https://shashiky.github.io/baby-care-checklist/** works on phones and computers, with nothing to install. Entries stay in your own browser. On an iPhone, open it in Safari and use Share, **Add to Home Screen** before adding a child. On Android, use Chrome's **Install app**.
+
+This site is published from the `main` branch, so every push updates it.
+
 ## Run it
 
 You need Python 3 and a current browser. There is nothing to build.
