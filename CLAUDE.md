@@ -10,6 +10,8 @@ Storage and offline tests, with assertions (own servers, run in parallel): `pyth
 
 Phones: `python3 tests/mobile.py` (imitated iPhone and Android). On a real phone: `python3 serve.py --phone`, which uses `phone-test/` and an access key, never the real child files.
 
+`phone.sh` installs and runs the app inside Termux or iSH. New files the app needs must be added to its `files` list. Test: `python3 tests/phone_script.py`.
+
 Smoke test (needs Python Playwright and Chromium, with the server running): `python3 tests/smoke.py`. It prints results and page errors (`ERR`) to read through; it has no assertions yet.
 
 ## User's requirements

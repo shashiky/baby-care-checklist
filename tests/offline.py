@@ -524,7 +524,7 @@ def appfolder(e):
         wait_offline_copy(q)
         stop(e.server)
         q.click('#k-feed0')
-        until(q, "() => document.getElementById('say').innerText.includes('start.cmd')")
+        until(q, "() => document.getElementById('say').innerText.includes('server runs again')")
         q.reload()
         q.wait_for_selector('#k-feed0')
         have = files(lambda f: True)

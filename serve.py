@@ -14,7 +14,9 @@ import json
 import os
 import re
 import secrets
+import shutil
 import socket
+import subprocess
 import sys
 import threading
 import time
@@ -163,6 +165,13 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         self.change(None)
 
 
+def show_page():
+    if shutil.which('termux-open-url'):  # Android, started by phone.sh
+        subprocess.run(['termux-open-url', URL], check=False)
+    else:
+        webbrowser.open(URL)
+
+
 def running():
     """What is on the port: 'app', 'old' (the app without file access), 'other' or None."""
     try:
@@ -237,15 +246,15 @@ def main():
     if found == 'app':
         print(f'Already running at {URL}')
         if show:
-            webbrowser.open(URL)
+            show_page()
         return
     folder = os.path.dirname(os.path.abspath(__file__))
     server = http.server.ThreadingHTTPServer(('127.0.0.1', PORT), functools.partial(Handler, directory=folder, data=folder))
     print(f'Baby care checklist is at {URL}\nChild files are saved in {folder}\n'
           'Keep this window open while you use the app. If you close it, entries stay in the browser\n'
-          'and go into the files the next time you start it.')
+          'and go into the files the next time you start it.', flush=True)
     if show:
-        webbrowser.open(URL)
+        show_page()
     try:
         server.serve_forever()
     except KeyboardInterrupt:

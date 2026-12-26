@@ -38,6 +38,26 @@ The home page lists every child found in this app's folder, in any browser. Tap 
 - Do not publish or share this folder while they are in it. `.gitignore` leaves them out of Git.
 - **Without these files, clearing browser data deletes everything.**
 
+## Run it on a phone from GitHub
+
+`phone.sh` downloads the app, serves it on the phone itself, and opens it. The repository must be public for this to work.
+
+- **Android:** install [Termux](https://f-droid.org/packages/com.termux/) from F-Droid, open it and paste:
+
+  ```
+  curl -fLO https://raw.githubusercontent.com/shashiky/baby-care-checklist/main/phone.sh && sh phone.sh
+  ```
+
+- **iPhone:** install [iSH Shell](https://ish.app) from the App Store, open it and paste the line below. When it says the app is ready, open http://localhost:8123 in Safari straight away, because iOS pauses iSH soon after you leave it.
+
+  ```
+  wget https://raw.githubusercontent.com/shashiky/baby-care-checklist/main/phone.sh && sh phone.sh
+  ```
+
+After the page has opened once, use the browser's **Add to Home Screen** or **Install app**. Later, `sh ~/baby-care/phone.sh` updates and starts it. Child files are in `~/baby-care` inside the terminal app: updates leave them alone, but uninstalling the terminal app deletes them.
+
+Test the script with `python tests/phone_script.py`.
+
 ## Try it on a phone
 
 On Windows, double-click `start-phone-test.cmd`. Elsewhere, run `python3 serve.py --phone`. Open the address it prints on a phone on the same Wi-Fi. That page checks the phone and shows the results in the server window too.
