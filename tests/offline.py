@@ -762,7 +762,7 @@ def counting(e):
     c = e.watch(e.p.chromium.launch().new_context(viewport={'width': 320, 'height': 844}))
     q = e.open(c)
     add_kid(q)
-    assert q.locator('.ctl').count() == 0  # nothing to take back yet
+    assert q.locator('#l-feed0, #z-feed0').count() == 0  # nothing to take back yet
     for _ in range(3):
         q.click('#k-feed0')
     shows(q, 'k-feed0', '3/8')
@@ -789,6 +789,34 @@ def counting(e):
     assert q.evaluate('document.documentElement.scrollWidth') <= 320
 
 
+def details(e):
+    """Explanations show only after a tap on the info button, on every tab. Dates stay visible."""
+    c = e.watch(e.p.chromium.launch().new_context(viewport={'width': 320, 'height': 844}))
+    q = e.open(c)
+    add_kid(q)
+    text = 'Tap once for each feed'
+    for t, i in (('today', 'feed0'), ('tasks', 'feed0'), ('health', 'v-rsv')):
+        q.click('#t-' + t)
+        if t == 'health' and not q.locator('#i-v-rsv').is_visible():
+            q.click('#sm-seas')
+        assert q.locator('.info').count() == (1 if t == 'tasks' else 0), t  # still open from Today
+        if t == 'tasks':
+            q.click('#i-feed0')
+            assert q.locator('.info').count() == 0
+        q.click('#i-' + i)
+        assert q.locator('.info').count() == 1 and q.get_attribute('#i-' + i, 'aria-expanded') == 'true'
+        assert t == 'health' or text in q.inner_text('.info')
+        assert q.evaluate('document.documentElement.scrollWidth') <= 320
+    assert 'by' in q.inner_text('#x-v-rsv') or 'From' in q.inner_text('#x-v-rsv')
+    q.click('#t-today')
+    q.click('#i-feed0')
+    assert text not in q.inner_text('main')
+    q.click('#k-feed0')
+    shows(q, 'k-feed0', '1/8')
+    tall = q.evaluate("() => document.getElementById('k-feed0').closest('li').offsetHeight")
+    assert tall <= 90, tall  # stays compact with the count buttons showing
+
+
 def basic(e):
     """Without IndexedDB it falls back to localStorage."""
     c = e.watch(e.p.chromium.launch().new_context())
@@ -813,7 +841,7 @@ def install(e):
     assert not bad, bad
 
 
-CHECKS = [restart, offline, foreign, migrate, tabs, firefox, merging, badfiles, folder, second, appfolder, folderless, guard, welcome, example, autosave, folding, counting, basic, install]
+CHECKS = [restart, offline, foreign, migrate, tabs, firefox, merging, badfiles, folder, second, appfolder, folderless, guard, welcome, example, autosave, folding, counting, details, basic, install]
 
 
 def run_one(name):

@@ -60,7 +60,7 @@ ul{list-style:none;margin:0;padding:0}
 .chk.y{background:var(--hotbg)}.chk.y span{background:var(--hotbg);color:#fff}
 .chk svg{width:20px}.tx{flex:1;text-align:start;border:0;background:none;padding:0;min-height:44px}
 .tx b{display:block;font-weight:700}.tx small{display:block;font-size:14px;line-height:1.4;color:var(--soft)}
-.row.d .tx b{color:var(--soft)}.mid{flex:1}.mid .tx{width:100%;display:block}.ctl{display:flex;gap:8px;margin-top:6px}.ctl button{min-width:56px;min-height:44px;padding:4px 16px;border:2px solid var(--line);border-radius:22px;background:var(--card);font-weight:700;font-size:15px}
+.row.d .tx b{color:var(--soft)}.row{flex-wrap:wrap;align-items:center;gap:0 12px}.ctl{flex:none;display:flex;margin-right:-8px}.ctl button{width:36px;height:44px;padding:0;border:0;background:none;color:var(--soft);display:grid;place-items:center}.ctl svg{width:20px;height:20px}.ctl [aria-expanded=true]{color:var(--hot)}.info{flex:0 0 100%;padding:2px 0 4px 56px;font-size:14px;line-height:1.45;color:var(--soft)}
 .tag{display:inline-block;font-size:13px;font-weight:700;padding:1px 9px;border-radius:10px;background:var(--line);margin-left:6px;vertical-align:1px}.tag.h{background:var(--hotbg);color:#fff}
 .try{background:var(--sun);border-radius:18px;padding:16px 18px;margin-top:22px}.try h3{margin-bottom:4px}
 .dom{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px}@media(max-width:699px){.dom{grid-template-columns:minmax(0,1fr)}}
@@ -261,7 +261,7 @@ const okDate=s=>/^\d{4}-\d\d-\d\d$/.test(s||'');
 const ls={get(k){try{return JSON.parse(localStorage.getItem('bcc-'+k))}catch{return null}},set(k,v){try{localStorage.setItem('bcc-'+k,JSON.stringify(v));return true}catch{return false}}};
 
 /* ---------- store: a map of path -> document ---------- */
-let ui={tab:'today',date:iso(now()),day:iso(now()),stage:null,kid:ls.get('kid'),freq:'all',q:'',all:false,demo:false,open:ls.get('open')||{}};
+let ui={tab:'today',date:iso(now()),day:iso(now()),stage:null,kid:ls.get('kid'),freq:'all',q:'',all:false,demo:false,open:ls.get('open')||{},info:{}};
 let docs=new Map(),real=docs,db=null,mode='wait',loaded=false,late=false,downloads=null;
 const subs=new Map(),pend={},chain={};
 const merge=(a,b)=>{const o={...a};for(const k in b)o[k]=b[k]&&typeof b[k]==='object'&&!Array.isArray(b[k])?merge(o[k]&&typeof o[k]==='object'?o[k]:{},b[k]):b[k];return o};
@@ -465,11 +465,13 @@ const state=i=>{const r=rec(i.id),t=now();return r?r.s:t<i.from?'soon':t<=i.to?'
 /* ---------- pieces ---------- */
 const tick='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l4 4 8-10"/></svg>';
 const ico=c=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[c]}</svg>`;
-function row({id,a,title,sub,n=0,of=1,tag='',less,open}){const y=n>=of;
-  return `<li class="row ${y?'d':''}"><button class="chk ${y?'y':''}" id="k-${esc(id)}" data-a="${a}" data-id="${esc(id)}" style="--p:${Math.min(100,n/of*100)}%" aria-label="${esc(title)}${of>1?`, ${n} of ${of} done, add one`:''}" ${of>1?'':`aria-pressed="${y}"`}><span>${y&&of<2?tick:of>1?n+'/'+of:''}</span></button><div class="mid"><button class="tx" id="x-${esc(id)}" data-a="${open}" data-id="${esc(id)}"><b>${esc(title)}${tag}</b>${sub?`<small>${esc(sub)}</small>`:''}</button>${less&&n?`<div class="ctl"><button id="l-${esc(id)}" data-a="less" data-id="${esc(id)}" aria-label="Take one off ${esc(title)}">−1</button><button id="z-${esc(id)}" data-a="reset" data-id="${esc(id)}" aria-label="Reset ${esc(title)} to 0">Reset</button></div>`:''}</div></li>`}
-const trow=t=>row({id:t.id,a:'bump',title:t.title,sub:t.note,n:cnt(t),of:t.times,less:t.times>1,open:'task',tag:t.freq==='weekly'&&t.day!=null&&t.day!==''?`<span class="tag ${+t.day===on().getDay()?'h':''}">${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][t.day]}</span>`:''});
+const I={less:'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h10"/></svg>',reset:'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v4h4M4.6 8A6.5 6.5 0 1 1 3.8 12"/></svg>',info:'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 9.5v4M10 6.4v.1"/></svg>'};
+// info: the explanation, shown only after a tap on the info button
+function row({id,a,title,sub,info='',n=0,of=1,tag='',less,open}){const y=n>=of,e=esc(id),shown=!!(info&&ui.info[id]),ib=(p,act,label,x='')=>`<button id="${p}-${e}" data-a="${act}" data-id="${e}" aria-label="${label}" title="${label}" ${x}>${I[act]}</button>`;
+  return `<li class="row ${y?'d':''}"><button class="chk ${y?'y':''}" id="k-${esc(id)}" data-a="${a}" data-id="${esc(id)}" style="--p:${Math.min(100,n/of*100)}%" aria-label="${esc(title)}${of>1?`, ${n} of ${of} done, add one`:''}" ${of>1?'':`aria-pressed="${y}"`}><span>${y&&of<2?tick:of>1?n+'/'+of:''}</span></button><button class="tx" id="x-${esc(id)}" data-a="${open}" data-id="${esc(id)}"><b>${esc(title)}${tag}</b>${sub?`<small>${esc(sub)}</small>`:''}</button><span class="ctl">${less&&n?ib('l','less','Take one off '+esc(title))+ib('z','reset',`Reset ${esc(title)} to 0`):''}${info?ib('i','info','About '+esc(title),`aria-expanded="${shown}"`):''}</span>${shown?`<p class="info">${esc(info)}</p>`:''}</li>`}
+const trow=t=>row({id:t.id,a:'bump',title:t.title,info:t.note,n:cnt(t),of:t.times,less:t.times>1,open:'task',tag:t.freq==='weekly'&&t.day!=null&&t.day!==''?`<span class="tag ${+t.day===on().getDay()?'h':''}">${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][t.day]}</span>`:''});
 const when=i=>{const s=state(i),r=rec(i.id);return s==='done'?(r.d?'Done '+fmt(D(r.d)):'Done'):s==='skip'?'Not needed':s==='due'?'Due now, by '+fmt(i.to):s==='late'?'Not recorded, was due '+fmt(i.from):'From '+fmt(i.from)};
-const hrow=i=>{const s=state(i);return row({id:i.id,a:'rec',open:'rec',title:i.name,sub:when(i)+(i.note?'. '+i.note:''),n:s==='done'||s==='skip'?1:0,tag:s==='due'?'<span class="tag h">Due</span>':''})};
+const hrow=i=>{const s=state(i);return row({id:i.id,a:'rec',open:'rec',title:i.name,sub:when(i),info:i.note,n:s==='done'||s==='skip'?1:0,tag:s==='due'?'<span class="tag h">Due</span>':''})};
 function toy(a){const y=a<0?0:Math.min(5,Math.floor(a/12)+1),c=['#d43a1c','#1597a8','#6a55d8','#e0567f','#f08a24'];
   return `<svg viewBox="0 0 200 190" role="img" aria-label="Stacking ring toy, one ring for each year. ${y} of 5 on."><ellipse cx="100" cy="182" rx="92" ry="8" fill="#000" opacity=".14"/><rect x="93" y="22" width="14" height="150" rx="7" fill="#fff"/><path d="M12 178q4-16 24-16h128q20 0 24 16z" fill="#221a4a"/><path d="M12 178q4-16 24-16h20q-16 2-20 16z" fill="#fff" opacity=".18"/>${c.map((f,i)=>{const w=158-i*20,t=138-i*25;return i<y?`<rect x="${100-w/2}" y="${t}" width="${w}" height="25" rx="12.5" fill="${f}"/><rect x="${100-w/2+12}" y="${t+5}" width="${w*.36}" height="5" rx="2.5" fill="#fff" opacity=".55"/><path d="M${100-w/2+12} ${t+25}h${w-24}q9 0 12-9-6 4-14 4h${-(w-28)}q-6 0-8-1 2 6 10 6z" fill="#000" opacity=".16"/>`:`<rect x="${100-w/2+2}" y="${t+2}" width="${w-4}" height="21" rx="10.5" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 6" opacity=".5"/>`}).join('')}<circle cx="100" cy="18" r="16" fill="#fff"/><circle cx="94" cy="13" r="5" fill="#ffc629"/></svg>`}
 
@@ -504,7 +506,7 @@ today(){
   ${Object.keys(CATS).map(c=>{const l=dl.filter(t=>t.cat===c);return l.length?fold('today-'+c,CATS[c],part(l),`<ul>${l.map(trow).join('')}</ul>`,ico(c)):''}).join('')}
   <p style="margin-top:20px"><button class="b" id="add" data-a="task" data-id="">Add a task</button></p></section>
   <aside>${born?li('week','This week',wk.map(trow),'Nothing weekly at this age.',part(wk))+li('month','This month',mon.map(trow),'Nothing monthly at this age.',part(mon)):''}
-  ${one.length?li('once','One-time jobs',one.map(t=>row({id:t.id,a:'once',open:'task',title:t.title,sub:(D(t.date)<on()?'Was due ':'By ')+fmt(D(t.date))+(t.note?'. '+t.note:''),n:rec('t-'+t.id)?1:0})),'',doneOf(one.filter(t=>rec('t-'+t.id)).length,one.length)):''}
+  ${one.length?li('once','One-time jobs',one.map(t=>row({id:t.id,a:'once',open:'task',title:t.title,sub:(D(t.date)<on()?'Was due ':'By ')+fmt(D(t.date)),info:t.note,n:rec('t-'+t.id)?1:0})),'',doneOf(one.filter(t=>rec('t-'+t.id)).length,one.length)):''}
   ${li('next','Next vaccines and checkups',up.map(hrow),'All recorded.',up.some(i=>state(i)==='due')?up.filter(i=>state(i)==='due').length+' due':'')}${late?`<p style="margin-top:12px"><button class="b l" id="golate" data-a="tab" data-id="health">${pl(late,'earlier item')} not recorded</button></p>`:''}
   ${born&&a<72?`<div class="try"><h3>Try this now</h3><p>${FOCUS[stageOf(mAge())]}</p></div>`:''}</aside></div>`},
 milestones(){
@@ -535,7 +537,7 @@ function taskList(){
   const s=ui.stage??stageOf(age()),q=ui.q.trim().toLowerCase(),i=STAGES.indexOf(s),end=STAGES[i+1]??72;
   const l=tasks().filter(t=>(ui.freq==='all'||t.freq===ui.freq)&&(q?(t.title+' '+t.note+' '+CATS[t.cat]).toLowerCase().includes(q):t.freq==='once'?t.from>=(s?s:-9)&&t.from<end:t.from<end&&(t.to>s||t.to>=60)));
   const F={daily:'Daily',weekly:'Weekly',monthly:'Monthly',once:'One-time'};
-  return `<h3>${q?pl(l.length,'match').replace('matchs','matches'):'At '+long(s)}</h3>`+Object.keys(F).map(f=>{const g=l.filter(t=>t.freq===f);return g.length?fold((q?'find-':'tasks-')+f,F[f],q?pl(g.length,'match').replace('matchs','matches'):pl(g.length,'task'),`<ul class="dom">${g.map(t=>row({id:t.id,a:'off',open:'task',title:t.title,sub:(t.off?'Turned off':t.freq==='once'?fmt(D(t.date),1):`${t.times>1?t.times+' times a '+{daily:'day',weekly:'week',monthly:'month'}[f]+', ':''}${ageRange(t)}`),n:t.off?0:1})).join('')}</ul>`):''}).join('')+(l.length?'':'<p class="soft" style="margin-top:12px">Nothing here. Add a task to fill it.</p>')}
+  return `<h3>${q?pl(l.length,'match').replace('matchs','matches'):'At '+long(s)}</h3>`+Object.keys(F).map(f=>{const g=l.filter(t=>t.freq===f);return g.length?fold((q?'find-':'tasks-')+f,F[f],q?pl(g.length,'match').replace('matchs','matches'):pl(g.length,'task'),`<ul class="dom">${g.map(t=>row({id:t.id,a:'off',open:'task',title:t.title,sub:(t.off?'Turned off':t.freq==='once'?fmt(D(t.date),1):`${t.times>1?t.times+' times a '+{daily:'day',weekly:'week',monthly:'month'}[f]+', ':''}${ageRange(t)}`),info:t.note,n:t.off?0:1})).join('')}</ul>`):''}).join('')+(l.length?'':'<p class="soft" style="margin-top:12px">Nothing here. Add a task to fill it.</p>')}
 const mo=m=>m<1&&m>0?Math.round(m*4.3)+' weeks':long(m);
 const ageRange=t=>t.to>=60?(t.from?'from '+mo(t.from):'birth to 5 years'):mo(t.from)+' to '+mo(t.to);
 
@@ -596,7 +598,7 @@ const go=t=>{ui.tab=t;ui.stage=null;ui.q='';try{location.hash=t}catch{}last.main
 const A={
   tab:go,day:n=>{ui.date=iso(addD(on(),+n));draw()},day0(){ui.date=iso(now());draw()},
   stage(s){ui.stage=+s;if(ui.tab!=='tasks'&&ui.tab!=='milestones'){ui.tab='milestones';try{location.hash='milestones'}catch{}}draw()},
-  bump:id=>bump(id,(c,t)=>t===1?(c?0:1):c+1),less:id=>bump(id,c=>c-1),
+  bump:id=>bump(id,(c,t)=>t===1?(c?0:1):c+1),less:id=>bump(id,c=>c-1),info(id){ui.info[id]=!ui.info[id];draw()},
   reset(id){const t=tasks().find(t=>t.id===id);if(!t)return;const p=logPath(t.freq),c=cnt(t);patch(p,{counts:{[id]:0}});toast(t.title+' is back to 0',()=>patch(p,{counts:{[id]:c}}))}, // Undo goes to the same day, even if another is open by then
   once(id){const r=rec('t-'+id);setRec('t-'+id,r?{}:{s:'done',d:ui.date});if(!r)toast('Done',()=>setRec('t-'+id,{}))},
   mile(id){const r=rec(id);if(r){setRec(id,{});toast('Marked as not yet',()=>setRec(id,r))}else{setRec(id,{s:'done',d:iso(now())});toast('Seen today. Tap the line to change the date.',()=>setRec(id,{}))}},

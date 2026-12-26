@@ -159,6 +159,7 @@ Two copies are merged entry by entry in `mergeDocs()`: the newest change wins, a
 - **Layout:** two columns on Today, dropping to one below 700px.
 - **Ease of use:** main controls are at least 44px, for one-handed tapping. Keep visible focus outlines, labels for screen readers, and support for reduced motion.
 - **Foldable:** sections on every tab fold, show their progress when closed, and stay as you left them in that browser. Safety advice never folds.
+- **Compact:** explanations are behind the info button on each line. Due dates always show.
 - **Forgiving:** most quick actions offer Undo. Deleting a child asks first.
 - **Wording:** short, calm and plain. An overdue item says "Not recorded", because the child may already have had it.
 
