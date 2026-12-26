@@ -757,6 +757,38 @@ def folding(e):
     assert n.startswith('0 of') and q.locator('#sm-today-care .soft').inner_text() != ''
 
 
+def counting(e):
+    """Tasks done several times can be taken back by one or reset. Tasks done once untick with a tap."""
+    c = e.watch(e.p.chromium.launch().new_context(viewport={'width': 320, 'height': 844}))
+    q = e.open(c)
+    add_kid(q)
+    assert q.locator('.ctl').count() == 0  # nothing to take back yet
+    for _ in range(3):
+        q.click('#k-feed0')
+    shows(q, 'k-feed0', '3/8')
+    q.click('#l-feed0')
+    shows(q, 'k-feed0', '2/8')
+    q.click('#z-feed0')
+    shows(q, 'k-feed0', '0/8')
+    assert q.locator('#z-feed0').count() == 0
+    q.click('#dm')  # Undo belongs to the day it was reset on, not the one now open
+    q.click('#undo')
+    shows(q, 'k-feed0', '0/8')
+    q.click('#d0')
+    shows(q, 'k-feed0', '2/8')
+    q.click('#z-feed0')
+    stored(q, lambda r: counts(r).get('feed0') == 0)
+    q.reload()
+    shows(q, 'k-feed0', '0/8')
+    q.click('#k-bath')  # weekly tasks too
+    q.click('#z-bath')
+    shows(q, 'k-bath', '0/3')
+    q.click('#k-crib')
+    q.click('#k-crib')
+    assert q.get_attribute('#k-crib', 'aria-pressed') == 'false'
+    assert q.evaluate('document.documentElement.scrollWidth') <= 320
+
+
 def basic(e):
     """Without IndexedDB it falls back to localStorage."""
     c = e.watch(e.p.chromium.launch().new_context())
@@ -781,7 +813,7 @@ def install(e):
     assert not bad, bad
 
 
-CHECKS = [restart, offline, foreign, migrate, tabs, firefox, merging, badfiles, folder, second, appfolder, folderless, guard, welcome, example, autosave, folding, basic, install]
+CHECKS = [restart, offline, foreign, migrate, tabs, firefox, merging, badfiles, folder, second, appfolder, folderless, guard, welcome, example, autosave, folding, counting, basic, install]
 
 
 def run_one(name):

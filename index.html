@@ -60,7 +60,7 @@ ul{list-style:none;margin:0;padding:0}
 .chk.y{background:var(--hotbg)}.chk.y span{background:var(--hotbg);color:#fff}
 .chk svg{width:20px}.tx{flex:1;text-align:start;border:0;background:none;padding:0;min-height:44px}
 .tx b{display:block;font-weight:700}.tx small{display:block;font-size:14px;line-height:1.4;color:var(--soft)}
-.row.d .tx b{color:var(--soft)}.less{flex:none;width:44px;height:44px;border:0;background:none;font-size:22px;color:var(--soft)}
+.row.d .tx b{color:var(--soft)}.mid{flex:1}.mid .tx{width:100%;display:block}.ctl{display:flex;gap:8px;margin-top:6px}.ctl button{min-width:56px;min-height:44px;padding:4px 16px;border:2px solid var(--line);border-radius:22px;background:var(--card);font-weight:700;font-size:15px}
 .tag{display:inline-block;font-size:13px;font-weight:700;padding:1px 9px;border-radius:10px;background:var(--line);margin-left:6px;vertical-align:1px}.tag.h{background:var(--hotbg);color:#fff}
 .try{background:var(--sun);border-radius:18px;padding:16px 18px;margin-top:22px}.try h3{margin-bottom:4px}
 .dom{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px}@media(max-width:699px){.dom{grid-template-columns:minmax(0,1fr)}}
@@ -466,7 +466,7 @@ const state=i=>{const r=rec(i.id),t=now();return r?r.s:t<i.from?'soon':t<=i.to?'
 const tick='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l4 4 8-10"/></svg>';
 const ico=c=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[c]}</svg>`;
 function row({id,a,title,sub,n=0,of=1,tag='',less,open}){const y=n>=of;
-  return `<li class="row ${y?'d':''}"><button class="chk ${y?'y':''}" id="k-${esc(id)}" data-a="${a}" data-id="${esc(id)}" style="--p:${Math.min(100,n/of*100)}%" aria-label="${esc(title)}${of>1?`, ${n} of ${of} done, add one`:''}" ${of>1?'':`aria-pressed="${y}"`}><span>${y&&of<2?tick:of>1?n+'/'+of:''}</span></button><button class="tx" id="x-${esc(id)}" data-a="${open}" data-id="${esc(id)}"><b>${esc(title)}${tag}</b>${sub?`<small>${esc(sub)}</small>`:''}</button>${less&&n?`<button class="less" id="l-${esc(id)}" data-a="less" data-id="${esc(id)}" aria-label="Take one off ${esc(title)}">−</button>`:''}</li>`}
+  return `<li class="row ${y?'d':''}"><button class="chk ${y?'y':''}" id="k-${esc(id)}" data-a="${a}" data-id="${esc(id)}" style="--p:${Math.min(100,n/of*100)}%" aria-label="${esc(title)}${of>1?`, ${n} of ${of} done, add one`:''}" ${of>1?'':`aria-pressed="${y}"`}><span>${y&&of<2?tick:of>1?n+'/'+of:''}</span></button><div class="mid"><button class="tx" id="x-${esc(id)}" data-a="${open}" data-id="${esc(id)}"><b>${esc(title)}${tag}</b>${sub?`<small>${esc(sub)}</small>`:''}</button>${less&&n?`<div class="ctl"><button id="l-${esc(id)}" data-a="less" data-id="${esc(id)}" aria-label="Take one off ${esc(title)}">−1</button><button id="z-${esc(id)}" data-a="reset" data-id="${esc(id)}" aria-label="Reset ${esc(title)} to 0">Reset</button></div>`:''}</div></li>`}
 const trow=t=>row({id:t.id,a:'bump',title:t.title,sub:t.note,n:cnt(t),of:t.times,less:t.times>1,open:'task',tag:t.freq==='weekly'&&t.day!=null&&t.day!==''?`<span class="tag ${+t.day===on().getDay()?'h':''}">${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][t.day]}</span>`:''});
 const when=i=>{const s=state(i),r=rec(i.id);return s==='done'?(r.d?'Done '+fmt(D(r.d)):'Done'):s==='skip'?'Not needed':s==='due'?'Due now, by '+fmt(i.to):s==='late'?'Not recorded, was due '+fmt(i.from):'From '+fmt(i.from)};
 const hrow=i=>{const s=state(i);return row({id:i.id,a:'rec',open:'rec',title:i.name,sub:when(i)+(i.note?'. '+i.note:''),n:s==='done'||s==='skip'?1:0,tag:s==='due'?'<span class="tag h">Due</span>':''})};
@@ -597,6 +597,7 @@ const A={
   tab:go,day:n=>{ui.date=iso(addD(on(),+n));draw()},day0(){ui.date=iso(now());draw()},
   stage(s){ui.stage=+s;if(ui.tab!=='tasks'&&ui.tab!=='milestones'){ui.tab='milestones';try{location.hash='milestones'}catch{}}draw()},
   bump:id=>bump(id,(c,t)=>t===1?(c?0:1):c+1),less:id=>bump(id,c=>c-1),
+  reset(id){const t=tasks().find(t=>t.id===id);if(!t)return;const p=logPath(t.freq),c=cnt(t);patch(p,{counts:{[id]:0}});toast(t.title+' is back to 0',()=>patch(p,{counts:{[id]:c}}))}, // Undo goes to the same day, even if another is open by then
   once(id){const r=rec('t-'+id);setRec('t-'+id,r?{}:{s:'done',d:ui.date});if(!r)toast('Done',()=>setRec('t-'+id,{}))},
   mile(id){const r=rec(id);if(r){setRec(id,{});toast('Marked as not yet',()=>setRec(id,r))}else{setRec(id,{s:'done',d:iso(now())});toast('Seen today. Tap the line to change the date.',()=>setRec(id,{}))}},
   rec:id=>openDlg('rec',id),task:id=>openDlg('task',id),kid:id=>openDlg('kid',id),first:()=>openDlg('first'),close:()=>dlg.close(),
